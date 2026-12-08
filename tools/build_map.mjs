@@ -15,11 +15,13 @@ const N2A = {826:'gb',250:'fr',276:'de',528:'nl',56:'be',442:'lu',40:'at',756:'c
 function dlcOf(cc, lon, lat){
   switch(cc){
     case 'gb': return (lat<55.3 && lon<-5.4)?'ireland':'base'; // 北アイルランド
-    case 'de': case 'nl': case 'be': case 'lu': case 'at': case 'ch': case 'li': case 'cz': return 'base';
-    case 'fr': return (lat>46.3 && lon>-1.5)?'base':'fr';      // 概略：北東部が基本マップ
-    case 'it': return (lat>44.6)?'base':'it';                   // 概略：北イタリアが基本マップ
+    case 'de': case 'nl': case 'be': case 'lu': case 'at': case 'ch': case 'li': return 'base';
+    case 'cz': return lon>17.8?'east':'base';                    // オストラヴァはGoing East!
+    case 'fr': return (lat>45.5 && lon>1.5 && (lat>48 || lon>4))?'base':'fr'; // 基本マップ：カレー、リール、パリ、ランス、メス、ストラスブール、ディジョン、リヨン
+    case 'it': return (lat>44.95)?'base':'it';                  // 基本マップ：トリノ、ミラノ、ヴェローナ、ヴェネツィア、トリエステ
     case 'pl': return (lon<17.3)?'base':'east';                 // 概略：西部が基本マップ
-    case 'sk': case 'hu': return 'east';
+    case 'sk': return lon>17.6?'east':'base';                   // ブラチスラヴァは基本マップ
+    case 'hu': return 'east';
     case 'dk': return 'scan';
     case 'se': case 'no': return lat>64.5?'nordic':'scan';
     case 'fi': return lat>63.5?'nordic':'baltic';
@@ -71,7 +73,7 @@ for (const f of R.features){
   const cc = countryAt(mid); if(!cc) continue;
   const dlc = dlcOf(cc, mid[0], mid[1]); if(!dlc) continue;
   // 高速道路が少ない地域（北欧の北部、アイスランドなど）は主要な一般道も描く
-  if(!major && !['nordic','iceland','baltic','black','balkans','greece','scan','ireland'].includes(dlc)) continue;
+  if(!major && !['nordic','iceland','baltic','black','balkans','greece','scan','ireland','east'].includes(dlc)) continue;
   const d = clip(g); if(!d) continue;
   roads.push({d, dlc, e:p.label||'', n:p.label2||'', x:p.expressway?2:(major?1:0), cc});
 }
