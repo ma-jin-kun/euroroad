@@ -302,7 +302,7 @@ function quizTop(){const cats=['all',...Object.keys(QC)];const n=k=>QZ.filter(q=
   $('#qtop').innerHTML=`<div class="chips">${cats.map(k=>`<button aria-pressed="${qcat===k}" data-k="${k}">${k==='all'?(L?'All':'すべて'):QC[k][L]}（${n(k)}）</button>`).join('')}</div>
   <div class="chips">${[[0,'すべて','All'],[1,'基礎（中学）','Basic'],[2,'発展（高校）','Advanced']].map(([v,j,e])=>`<button aria-pressed="${qlv===v}" data-l="${v}">${L?e:j}</button>`).join('')}</div>
   <p><button class="big" id="q10">${L?'Try 10 questions':'10問に挑戦'}</button><button class="big sub" id="qall">${L?'All (random order)':'全問（順番はランダム）'}</button><button class="big sub" id="qmiss">${L?'Review mistakes':'まちがえた問題'}</button></p>
-  <p class="small muted">${L?`${QZ.length} questions so far (goal: 100).`:`いまは${QZ.length}問です（目標100問）。`}</p>`;
+  <p class="small muted">${L?`${QZ.length} questions (in Japanese).`:`全${QZ.length}問。すべて解説つきです。`}</p>`;
   $('#qtop').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{qcat=b.dataset.k;quizTop()});
   $('#qtop').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{qlv=+b.dataset.l;quizTop()});
   const pool=()=>QZ.filter(q=>(qcat==='all'||q.cat===qcat)&&(!qlv||q.lv===qlv));
