@@ -83,13 +83,17 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}.view{display:none}.v
 .rtab{border-collapse:collapse;font-size:14px;min-width:820px;width:100%}.rtab th,.rtab td{border-bottom:1px solid var(--line2);padding:6px 10px;text-align:left;vertical-align:top}
 .rtab th{background:var(--paper);position:sticky;top:0;font-size:13px}.rtab td.n{font-weight:700;white-space:nowrap}.rtab .sp{font-size:18px;font-weight:700}
 .game-box{background:var(--line2);border-radius:var(--r);padding:10px 14px;margin:8px 0 12px;font-size:14px}
+#svg .coh{fill:none;stroke:#f0b429;pointer-events:none}
+.cobtn{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:2px 8px;margin:2px 4px 2px 0;font-size:13px}
+.cogrp{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 12px;margin:8px 0}
+.cogrp h3{margin:2px 0 6px;font-size:16px}
 footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header id="hd">
   <a class="logo" href="#map"><b data-t="logo1">ヨーロッパ</b> <span data-t="logo2">高速道路</span></a>
-  <nav id="nav"><a href="#map" data-t="nMap">地図</a><a href="#points" data-t="nPts">景色ポイント</a><a href="#dlc" data-t="nDlc">追加マップ</a><a href="#routes" data-t="nRoute">名物ルート</a><a href="#passes" data-t="nPass">峠と標高</a><a href="#signs" data-t="nSign">標識</a><a href="#rules" data-t="nRule">交通ルール</a><a href="#quiz" data-t="nQuiz">クイズ</a><a href="#record" data-t="nRec">学習の記録</a><a href="#sources" data-t="nSrc">出典</a></nav>
+  <nav id="nav"><a href="#map" data-t="nMap">地図</a><a href="#points" data-t="nPts">景色ポイント</a><a href="#dlc" data-t="nDlc">追加マップ</a><a href="#companies" data-t="nCo">会社</a><a href="#routes" data-t="nRoute">名物ルート</a><a href="#passes" data-t="nPass">峠と標高</a><a href="#signs" data-t="nSign">標識</a><a href="#rules" data-t="nRule">交通ルール</a><a href="#quiz" data-t="nQuiz">クイズ</a><a href="#record" data-t="nRec">学習の記録</a><a href="#sources" data-t="nSrc">出典</a></nav>
   <div class="sw" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">日本語</button><button id="l-en" aria-pressed="false">English</button></div>
 </header>
 <main>
@@ -121,6 +125,13 @@ footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--mu
   <h1 data-t="dlH">追加マップ（DLC）ガイド</h1>
   <p class="small muted" data-t="dlLead">ゲームの地図は追加マップで広がってきました。それぞれの地域で、どんな地理・歴史のテーマに出会えるかをまとめています（購入をすすめるものではありません）。</p>
   <div class="grid" id="dlgrid"></div>
+</section>
+<section class="view" id="v-companies">
+  <h1 data-t="coH">ゲームの会社</h1>
+  <p class="small muted" data-t="coLead">ゲームに出てくる会社は架空ですが、扱う荷物や業種は現実の産業がもとになっています。会社を選ぶと、その会社がある主要都市が地図で光ります。</p>
+  <input type="search" id="coq" data-tp="coSearch" placeholder="会社名でさがす" style="max-width:360px;width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--card)">
+  <div class="chips" id="cochips"></div><div id="colist"></div>
+  <p class="small muted" data-t="coSrc">会社と都市の対応は Truck Simulator Wiki の都市ページ（2026年9〜12月の版）から集めました。主要都市のうち、データが取れなかった都市もあります。ゲームの更新で変わることがあります。</p>
 </section>
 <section class="view" id="v-routes">
   <h1 data-t="rtH">名物ルート（E道路）</h1>
@@ -167,10 +178,10 @@ footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--mu
 </section>
 </main>
 <footer data-t="foot">非公式のファン制作です。SCS Software および Euro Truck Simulator 2 とは関係ありません。ゲームの画像やロゴは使っていません。</footer>
-<script src="data/map.js"></script><script src="data/cities.js"></script><script src="data/points.js"></script><script src="data/points_xy.js"></script><script src="data/dlcs.js"></script><script src="data/eroutes.js"></script><script src="data/passes.js"></script><script src="data/passes_xy.js"></script><script src="data/signs.js"></script><script src="data/rules.js"></script><script src="data/quiz.js"></script>
+<script src="data/map.js"></script><script src="data/cities.js"></script><script src="data/points.js"></script><script src="data/points_xy.js"></script><script src="data/companies.js"></script><script src="data/dlcs.js"></script><script src="data/eroutes.js"></script><script src="data/passes.js"></script><script src="data/passes_xy.js"></script><script src="data/signs.js"></script><script src="data/rules.js"></script><script src="data/quiz.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const T={logo1:["ヨーロッパ","Europe"],logo2:["高速道路","Road Atlas"],nMap:["地図","Map"],nPts:["景色ポイント","Landmarks"],nRec:["学習の記録","My record"],nQuiz:["クイズ","Quiz"],nSign:["標識","Signs"],nRoute:["名物ルート","Routes"],nRule:["交通ルール","Rules"],ruH:["交通ルールの国別比較（トラック）","Truck rules by country"],ruLead:["現実のヨーロッパのルールです（2026年12月調べ）。祝日や夏休みの時期には、ほかにも臨時の規制があります。実際に運転するときは、必ずその国の公式の情報を確かめてください。","Real-world rules as of December 2026. Extra bans apply on holidays and in summer. Always check official sources before driving."],ruNote:["※は、出典の表で直接確かめられなかったもの（一般に知られた規則）です。","※ = not confirmed in the cited tables (widely known rule)."],srcH2:["出典","Sources"],nDlc:["追加マップ","DLC"],dlH:["追加マップ（DLC）ガイド","Map DLC guide"],dlLead:["ゲームの地図は追加マップで広がってきました。それぞれの地域で、どんな地理・歴史のテーマに出会えるかをまとめています（購入をすすめるものではありません）。","What each map expansion covers and which geography and history themes you meet there. Not a buying guide."],onlyThis:["この地域だけ地図に表示","Show only this region"],nPass:["峠と標高","Passes"],rtH:["名物ルート（E道路）","Classic routes (E-roads)"],rtLead:["国をまたいで走る欧州自動車道（E道路）の主な路線です。地図の道路をクリックしても、同じ解説が出ます。","Major international E-roads. Click a road on the map for the same overview."],psH:["峠と標高","Mountain passes"],psLead:["主な地点の標高を結んだ、おおよその断面図です（縦方向を大きく強調しています）。","Approximate elevation profiles joining key points (vertical scale exaggerated)."],onMap:["地図で見る","Show on map"],ctys:["通る国（地図データから）","Countries (from map data)"],dlcs:["通るDLCの地域","DLC regions"],near:["近くを通る主な都市（地図データから自動）","Main cities nearby (automatic)"],via:["主な経由地","Main stops"],nat:["国内の道路番号","National road number"],rtip:["道路をクリックすると概要が出ます","Click a road for an overview"],sgH:["道路標識図鑑","Road signs"],sgLead:["現実のヨーロッパの標識です。絵はこのアプリで描いたもので、実物とは細部が違います。","Real European road signs, redrawn for this app (details differ from the originals)."],gameH:["ゲームでは","In the game"],quizH:["確認クイズ","Quiz"],quizLead:["解説つき。中学・高校の社会科の単元とつながっています。","With explanations, linked to Japanese school social studies. Questions are in Japanese only for now."],memo:["追悼の場所です。紹介だけにしています。","A place of remembrance. Introduced only, with no quiz."],nSrc:["出典","Sources"],
+const T={logo1:["ヨーロッパ","Europe"],logo2:["高速道路","Road Atlas"],nMap:["地図","Map"],nPts:["景色ポイント","Landmarks"],nRec:["学習の記録","My record"],nQuiz:["クイズ","Quiz"],nSign:["標識","Signs"],nRoute:["名物ルート","Routes"],nRule:["交通ルール","Rules"],ruH:["交通ルールの国別比較（トラック）","Truck rules by country"],ruLead:["現実のヨーロッパのルールです（2026年12月調べ）。祝日や夏休みの時期には、ほかにも臨時の規制があります。実際に運転するときは、必ずその国の公式の情報を確かめてください。","Real-world rules as of December 2026. Extra bans apply on holidays and in summer. Always check official sources before driving."],ruNote:["※は、出典の表で直接確かめられなかったもの（一般に知られた規則）です。","※ = not confirmed in the cited tables (widely known rule)."],srcH2:["出典","Sources"],nDlc:["追加マップ","DLC"],nCo:["会社","Companies"],coH:["ゲームの会社","In-game companies"],coLead:["ゲームに出てくる会社は架空ですが、扱う荷物や業種は現実の産業がもとになっています。会社を選ぶと、その会社がある主要都市が地図で光ります。","Game companies are fictional, but their industries mirror real ones. Pick a company to highlight its cities on the map."],coSearch:["会社名でさがす","Search companies"],coSrc:["会社と都市の対応は Truck Simulator Wiki の都市ページ（2026年9〜12月の版）から集めました。主要都市のうち、データが取れなかった都市もあります。ゲームの更新で変わることがあります。","Company locations from Truck Simulator Wiki city pages (Sep–Dec 2026). Some main cities are missing. May change with game updates."],gco:["ゲームの会社","Companies in the game"],nodata:["この都市の会社のデータはまだありません。","No company data yet for this city."],part:["（一部だけ）","(partial)"],coCities:["この会社がある主要都市","Main cities with this company"],real:["現実とのつながり","Real-world link"],dlH:["追加マップ（DLC）ガイド","Map DLC guide"],dlLead:["ゲームの地図は追加マップで広がってきました。それぞれの地域で、どんな地理・歴史のテーマに出会えるかをまとめています（購入をすすめるものではありません）。","What each map expansion covers and which geography and history themes you meet there. Not a buying guide."],onlyThis:["この地域だけ地図に表示","Show only this region"],nPass:["峠と標高","Passes"],rtH:["名物ルート（E道路）","Classic routes (E-roads)"],rtLead:["国をまたいで走る欧州自動車道（E道路）の主な路線です。地図の道路をクリックしても、同じ解説が出ます。","Major international E-roads. Click a road on the map for the same overview."],psH:["峠と標高","Mountain passes"],psLead:["主な地点の標高を結んだ、おおよその断面図です（縦方向を大きく強調しています）。","Approximate elevation profiles joining key points (vertical scale exaggerated)."],onMap:["地図で見る","Show on map"],ctys:["通る国（地図データから）","Countries (from map data)"],dlcs:["通るDLCの地域","DLC regions"],near:["近くを通る主な都市（地図データから自動）","Main cities nearby (automatic)"],via:["主な経由地","Main stops"],nat:["国内の道路番号","National road number"],rtip:["道路をクリックすると概要が出ます","Click a road for an overview"],sgH:["道路標識図鑑","Road signs"],sgLead:["現実のヨーロッパの標識です。絵はこのアプリで描いたもので、実物とは細部が違います。","Real European road signs, redrawn for this app (details differ from the originals)."],gameH:["ゲームでは","In the game"],quizH:["確認クイズ","Quiz"],quizLead:["解説つき。中学・高校の社会科の単元とつながっています。","With explanations, linked to Japanese school social studies. Questions are in Japanese only for now."],memo:["追悼の場所です。紹介だけにしています。","A place of remembrance. Introduced only, with no quiz."],nSrc:["出典","Sources"],
 proto:["試作版：道路の線はNatural Earthの概略データで、追加マップ（DLC）の色分けは国や地域単位のおおよそです。","Prototype: roads are simplified Natural Earth data; DLC colours are approximate, by country or region."],
 dlcH:["追加マップ（DLC）","Map DLC"],ptsShow:["景色ポイントを表示","Show landmarks"],cityH:["主な都市","Main cities"],search:["都市名でさがす","Search cities"],all:["全体","All"],osm:["くわしい道路地図","Detailed map"],white:["白地図にもどる","Back"],
 ptsH:["景色ポイント","Landmarks"],ptsLead:["ゲームで通る場所の、現実の地理と歴史。各ポイントに、中学・高校の社会科のどの単元とつながるかを書いています。","Real geography and history along the game's roads. Long texts are in Japanese only; use the English Wikipedia links."],
@@ -199,7 +210,7 @@ function applyLang(){document.documentElement.lang=L?'en':'ja';
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
   $('#l-ja').setAttribute('aria-pressed',!L);$('#l-en').setAttribute('aria-pressed',!!L);
-  buildLegend();buildList();drawLabels();renderCard();buildPoints();buildRec();buildSigns();buildRoutes();buildPasses();buildDlc();buildRules();quizTop();if(QS)showQ();}
+  buildLegend();buildList();drawLabels();renderCard();buildPoints();buildRec();buildSigns();buildRoutes();buildPasses();buildDlc();buildRules();buildCompanies();quizTop();if(QS)showQ();}
 $('#l-ja').onclick=()=>{L=0;try{localStorage.setItem('er_lang','ja')}catch(e){}applyLang()};
 $('#l-en').onclick=()=>{L=1;try{localStorage.setItem('er_lang','en')}catch(e){}applyLang()};
 // 地図
@@ -221,7 +232,7 @@ function drawLabels(){const z=M.vb[2]/vb[2];let h='';for(const c of C){if(z<1.8&
 function px(){const r=svg.getBoundingClientRect();return r.width?Math.max(vb[2]/r.width,vb[3]/r.height):1;}
 function setVB(){svg.setAttribute('viewBox',vb.join(' '));const k=px();
   svg.querySelectorAll('.ct').forEach(e=>{e.setAttribute('r',4*k);e.setAttribute('stroke-width',1.3*k)});
-  if(sel&&sel.ps)drawHL(0);
+  if(sel&&(sel.ps||sel.co))drawHL(0);
   svg.querySelectorAll('.pt').forEach(e=>{const m=e.getAttribute('transform').match(/translate\(([^)]+)\)/)[0];e.setAttribute('transform',m+` scale(${1.6*k})`)});drawLabels();}
 addEventListener('resize',()=>setVB());
 function zoom(f,cx,cy){const w=vb[2]*f,h=vb[3]*f;if(w>M.vb[2]*1.2||w<M.vb[2]/14)return;cx??=vb[0]+vb[2]/2;cy??=vb[1]+vb[3]/2;vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,w,h];setVB();}
@@ -242,7 +253,7 @@ function buildList(){const q=($('#q').value||'').trim().toLowerCase();const by={
   for(const c of C){if(q&&!(c.g+c.ja+c.en).toLowerCase().includes(q))continue;(by[c.cc]=by[c.cc]||[]).push(c);}
   $('#clist').innerHTML=Object.keys(by).map(cc=>`<div class="small muted" style="margin-top:6px">${flag(cc)} ${esc((CN[cc]||[cc,cc])[L])}</div>`+by[cc].map(c=>`<button data-c="${c.id}">${esc(L?c.g:c.ja+'（'+c.g+'）')}${c.up?' <span class="small muted">'+t('up')+'</span>':''}</button>`).join('')).join('');
   $('#clist').querySelectorAll('button').forEach(b=>b.onclick=()=>select({c:b.dataset.c},1));}
-$('#q').oninput=buildList;
+$('#q').oninput=buildList;$('#coq').oninput=()=>buildCompanies();
 let sel=null;
 function select(s,fly){sel=s;svg.querySelectorAll('.ct.sel').forEach(e=>e.classList.remove('sel'));
   if(s.c){const c=C.find(x=>x.id===s.c);svg.querySelector(`[data-c="${s.c}"]`)?.classList.add('sel');if(fly){const w=M.vb[2]/4;vb=[c.x-w/2,c.y-w*M.vb[3]/M.vb[2]/2,w,w*M.vb[3]/M.vb[2]];setVB();}}
@@ -253,6 +264,7 @@ function segPts(d){const n=d.match(/-?\d+(\.\d+)?/g).map(Number);const a=[];for(
 function drawHL(fly){let h='',pts=[];
   if(sel&&sel.r){for(const r of M.roads)if(rkey(r)===sel.r){h+=`<path class="hl" d="${r.d}"/>`;pts.push(...segPts(r.d));}h+=M.roads.filter(r=>rkey(r)===sel.r).map(r=>`<path class="hl2" d="${r.d}" stroke-dasharray="0"/>`).join('');}
   if(sel&&sel.ps){const a=window.SXY[sel.ps]||[];pts=a;h+=`<polyline class="psl" points="${a.map(p=>p.join(',')).join(' ')}"/>`+a.map(p=>`<circle class="psd" cx="${p[0]}" cy="${p[1]}" r="${3*px()}" stroke-width="${1.2*px()}"/>`).join('');}
+  if(sel&&sel.co){const k=px();coCities(sel.co).forEach(c=>{h+=`<circle class="coh" cx="${c.x}" cy="${c.y}" r="${9*k}" stroke-width="${3.5*k}"/>`;pts.push([c.x,c.y]);});}
   $('#ghl').innerHTML=h;
   if(fly&&pts.length){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
     let w=Math.max(x1-x0,30)*1.3,hh=Math.max(y1-y0,30)*1.3;const ar=M.vb[3]/M.vb[2];if(hh/w>ar)w=hh/ar;else hh=w*ar;vb=[(x0+x1)/2-w/2,(y0+y1)/2-hh/2,w,hh];setVB();}}
@@ -261,7 +273,7 @@ function cityCard(c){const d=DC[c.dlc];
   <p>${t('gname')}：<b>${esc(c.g)}</b>${L?'':'<br>英語名：'+esc(c.en)}</p>
   <p><span class="tag" style="border-color:${d[3]};color:${d[3]}">${t('dlc')}：${esc(d[1+L])}</span>${c.port?`<span class="tag">⛴ ${t('port')}</span>`:''}${c.up?`<span class="tag">${t('up')}</span>`:''}</p>
   <div class="links">${ext(gmap(c.lat,c.lon),t('gmap'))}${ext(gsv(c.lat,c.lon),t('sv'))}${ext(wiki('ja',c.ja),t('wja'))}${ext(wiki('en',c.en),t('wen'))}</div>
-  <p class="small muted">${t('chk')}</p>`;}
+  ${coBlock(c)}<p class="small muted">${t('chk')}</p>`;}
 function pointCard(p){const g={vp:'gvp',ach:'gach',road:'groad',city:'gcity'}[p.game];
   return `<div class="sub">${flag(p.cc)} ${esc((CN[p.cc]||[p.cc,p.cc])[L])}・<span style="color:${DC[p.dlc][3]}">${esc(DC[p.dlc][1+L])}</span></div><h2>★ ${esc(L?p.en:p.ja)}</h2>
   <p><span class="tag">${t(g)}</span>${p.cat.map(c=>`<span class="tag">${PCAT[c][L]}</span>`).join('')}</p>${L?`<p class="small muted">${t('jaonly')}</p>`:`<p>${esc(p.txt)}</p>`}
@@ -314,7 +326,7 @@ function showQ(){const s=QS;if(s.i>=s.list.length){$('#qbox').innerHTML=`<div cl
     <button class="big" id="qnext">${s.i+1<s.list.length?(L?'Next':'次の問題'):(L?'See score':'結果を見る')}</button>`;
     $('#qnext').onclick=()=>{s.i++;showQ();};});}
 function renderCard(){const el=$('#card');if(!sel){el.innerHTML=`<p class="muted">${t('pick')}</p><p class="small muted">${t('rtip')}</p>`;return;}
-  el.innerHTML=sel.c?cityCard(C.find(x=>x.id===sel.c)):sel.p?pointCard(P.find(x=>x.id===sel.p)):sel.r?roadCard(sel.r):passCard(PS.find(x=>x.id===sel.ps),1);}
+  el.innerHTML=sel.c?cityCard(C.find(x=>x.id===sel.c)):sel.p?pointCard(P.find(x=>x.id===sel.p)):sel.r?roadCard(sel.r):sel.co?coCard(sel.co):passCard(PS.find(x=>x.id===sel.ps),1);}
 const ER=window.EROUTES||[],PS=window.PASSES||[];
 function roadInfo(key){const segs=M.roads.filter(r=>rkey(r)===key);const cc=[...new Set(segs.map(r=>r.cc))];const dl=[...new Set(segs.map(r=>r.dlc))];
   const pts=segs.flatMap(r=>segPts(r.d));const near=C.filter(c=>!c.up&&pts.some(p=>Math.hypot(p[0]-c.x,p[1]-c.y)<5));return{segs,cc,dl,near};}
@@ -330,6 +342,23 @@ function roadCard(key){const inf=roadInfo(key);const isE=/^E\d+$/.test(key);cons
     if(ps.length||pp.length)h+=`<div class="links">${ps.map(p=>`<a href="#map" onclick="select({p:'${p.id}'});return false">★ ${esc(L?p.en:p.ja)}</a>`).join('')}${pp.map(p=>`<a href="#passes" onclick="setTimeout(()=>document.getElementById('ps-${p.id}').scrollIntoView(),80)">⛰ ${esc(L?p.en:p.ja)}</a>`).join('')}</div>`;}
   if(isE)h+=`<div class="links">${ext('https://en.wikipedia.org/wiki/European_route_'+key,t('wen'))}${ext('https://ja.wikipedia.org/w/index.php?search='+encodeURIComponent('欧州自動車道 '+key),t('wja'))}</div>`;
   h+=`<p class="small muted">${L?'Road lines are simplified Natural Earth data; some sections may be missing.':'道路の線はNatural Earthの概略データで、抜けている区間もあります。'}</p>`;return h;}
+const CO=window.COMPANIES||{},CCO=window.CITY_COMP||{},IND=window.IND_JA||{},CATJ=window.CAT_JA||{};let cocat='all';
+const coInd=n=>{const c=CO[n];if(!c)return'';const j=IND[c[1]];return L?c[1]:(j?j[0]:c[1]);};
+const coCities=n=>C.filter(c=>(CCO[c.g]||[]).includes(n));
+function coBlock(c){const list=CCO[c.g];if(!list)return `<h3 class="small">${t('gco')}</h3><p class="small muted">${t('nodata')}</p>`;
+  return `<h3 class="small">${t('gco')}（${list.length}）${(window.CITY_PART||[]).includes(c.g)?t('part'):''}</h3><div>${list.map(n=>`<button class="cobtn" onclick="select({co:'${esc(n).replace(/'/g,"\\'")}'},1)">${esc(n)} <span class="muted">${esc(coInd(n))}</span></button>`).join('')}</div>`;}
+function coCard(n){const c=CO[n]||['',''];const j=IND[c[1]]||[c[1],''];const cs=coCities(n);
+  return `<div class="sub">${esc(L?c[0]:(CATJ[c[0]]||c[0]))}</div><h2>${esc(n)}</h2><p>${esc(L?c[1]:j[0])}</p>
+  ${j[1]&&!L?`<h3 class="small">${t('real')}</h3><p class="small">${esc(j[1])}</p>`:''}
+  <h3 class="small">${t('coCities')}（${cs.length}）</h3><p class="small">${cs.map(x=>`<a href="#map" onclick="select({c:'${x.id}'});return false">${esc(L?x.g:x.ja)}</a>`).join('、')||'—'}</p>
+  <p class="small muted">${L?'Fictional company in the game.':'ゲームの中の架空の会社です。'}</p>`;}
+function buildCompanies(){const q=($('#coq').value||'').toLowerCase();const cats=['all',...Object.keys(CATJ)];
+  $('#cochips').innerHTML=cats.map(k=>`<button aria-pressed="${cocat===k}" data-k="${k}">${k==='all'?(L?'All':'すべて'):(L?k:CATJ[k])}</button>`).join('');
+  $('#cochips').querySelectorAll('button').forEach(b=>b.onclick=()=>{cocat=b.dataset.k;buildCompanies()});
+  const names=Object.keys(CO).filter(n=>(cocat==='all'||CO[n][0]===cocat)&&(!q||n.toLowerCase().includes(q)||coInd(n).includes(q)));
+  const byInd={};names.forEach(n=>{const k=CO[n][1];(byInd[k]=byInd[k]||[]).push(n)});
+  $('#colist').innerHTML=Object.entries(byInd).sort((a,b)=>b[1].length-a[1].length).map(([k,ns])=>{const j=IND[k]||[k,''];
+    return `<div class="cogrp"><h3>${esc(L?k:j[0])}</h3>${j[1]&&!L?`<p class="small muted">${esc(j[1])}</p>`:''}<div>${ns.sort().map(n=>`<button class="cobtn" onclick="goMap({co:'${esc(n).replace(/'/g,"\\'")}'})">${esc(n)}（${coCities(n).length}）</button>`).join('')}</div></div>`}).join('');}
 const DG=window.DLCS||[];
 function buildDlc(){$('#dlgrid').innerHTML=DG.map(d=>{const c=DC[d.id];const ps=(d.p||[]).map(id=>P.find(x=>x.id===id)).filter(Boolean),pp=(d.ps||[]).map(id=>PS.find(x=>x.id===id)).filter(Boolean);
   return `<div class="pcard" style="border-top:5px solid ${c[3]}"><h3>${esc(c[1+L])}</h3><p class="small muted">${d.year?(L?`Released ${d.year}`:`${d.year}年`):(L?'Announced':'発売前（予定）')}${d.n?(L?` · ${d.n} cities`:`・都市 ${d.n}`):''}</p>
@@ -389,7 +418,7 @@ $('#osm').onclick=()=>{leafOn=!leafOn;$('#leaf').style.display=leafOn?'block':'n
     C.forEach(c=>window.L.circleMarker([c.lat,c.lon],{radius:5,color:'#1f2226',weight:1.5,fillColor:'#fffdf9',fillOpacity:1}).bindTooltip(c.g).on('click',()=>select({c:c.id})).addTo(lm));
     P.forEach(p=>window.L.circleMarker([p.lat,p.lon],{radius:6,color:'#1f2226',weight:1,fillColor:'#f0b429',fillOpacity:1}).bindTooltip('★ '+p.ja).on('click',()=>select({p:p.id})).addTo(lm));}
     lm.invalidateSize();leafSel();});};
-function leafSel(){if(!lm||!sel||sel.r||sel.ps)return;const o=sel.c?C.find(x=>x.id===sel.c):P.find(x=>x.id===sel.p);lm.setView([o.lat,o.lon],sel.c?11:12);}
+function leafSel(){if(!lm||!sel||sel.r||sel.ps||sel.co)return;const o=sel.c?C.find(x=>x.id===sel.c):P.find(x=>x.id===sel.p);lm.setView([o.lat,o.lon],sel.c?11:12);}
 // 画面の切り替え
 function route(){const h=(location.hash||'#map').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(!document.querySelector('.view.on'))$('#v-map').classList.add('on');}
