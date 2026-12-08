@@ -1,0 +1,90 @@
+// 白地図・道路・都市座標を作る。使い方: node tools/build_map.mjs <ne_10m_roads.geojson>
+// 出力: data/map.js（window.MAP）、data/cities.js（window.CITIES）
+import fs from 'fs';
+import {createRequire} from 'module';
+const require = createRequire(import.meta.url);
+const d3 = await import('d3-geo');
+const topo = await import('topojson-client');
+const here = new URL('.', import.meta.url).pathname;
+const root = here + '../';
+const world = require('world-atlas/countries-50m.json');
+
+// ISO数字 → 国コード（ゲームに出てくる国とまわりの国）
+const N2A = {826:'gb',250:'fr',276:'de',528:'nl',56:'be',442:'lu',40:'at',756:'ch',438:'li',203:'cz',616:'pl',703:'sk',348:'hu',208:'dk',752:'se',578:'no',380:'it',246:'fi',233:'ee',428:'lv',440:'lt',643:'ru',642:'ro',100:'bg',792:'tr',724:'es',620:'pt',20:'ad',705:'si',191:'hr',70:'ba',688:'rs',499:'me',8:'al',807:'mk',300:'gr',352:'is',372:'ie',112:'by',804:'ua',498:'md',492:'mc',674:'sm',336:'va',470:'mt',196:'cy'};
+// 国→DLC（国単位の概略。フランス・イタリア・ポーランド・北欧は緯度経度で分ける）
+function dlcOf(cc, lon, lat){
+  switch(cc){
+    case 'gb': return (lat<55.3 && lon<-5.4)?'ireland':'base'; // 北アイルランド
+    case 'de': case 'nl': case 'be': case 'lu': case 'at': case 'ch': case 'li': case 'cz': return 'base';
+    case 'fr': return (lat>46.3 && lon>-1.5)?'base':'fr';      // 概略：北東部が基本マップ
+    case 'it': return (lat>44.6)?'base':'it';                   // 概略：北イタリアが基本マップ
+    case 'pl': return (lon<17.3)?'base':'east';                 // 概略：西部が基本マップ
+    case 'sk': case 'hu': return 'east';
+    case 'dk': return 'scan';
+    case 'se': case 'no': return lat>64.5?'nordic':'scan';
+    case 'fi': return lat>63.5?'nordic':'baltic';
+    case 'ee': case 'lv': case 'lt': return 'baltic';
+    case 'ru': return (lon<35 && lat>54)?'baltic':null;
+    case 'ro': case 'bg': return 'black';
+    case 'tr': return lon<29.1 && lat>40.4?'black':'anatolia';
+    case 'es': case 'pt': case 'ad': return 'iberia';
+    case 'si': case 'hr': case 'ba': case 'rs': case 'me': case 'al': case 'mk': case 'xk': return 'balkans';
+    case 'gr': return 'greece';
+    case 'is': return 'iceland';
+    case 'ie': return 'ireland';
+  }
+  return null;
+}
+const fc = topo.feature(world, world.objects.countries);
+for (const f of fc.features){ f.cc = N2A[+f.id] || (f.properties.name==='Kosovo'?'xk':''); }
+const proj = d3.geoAzimuthalEqualArea().rotate([-12,-54]);
+const ext = {type:'MultiPoint',coordinates:[[-24.5,63.3],[-10.5,51.5],[-9.5,36.5],[-9,43],[45,41],[36,36],[30,70.5],[25,71.2],[-23,66.5],[10,34.5],[44,36]]};
+const W=1000; proj.fitWidth(W, ext);
+const path = d3.geoPath(proj);
+const [[x0,y0],[x1,y1]] = path.bounds(ext);
+const vb = [Math.round(x0-10), Math.round(y0-10), Math.round(x1-x0+20), Math.round(y1-y0+20)];
+const r1 = v=>Math.round(v*10)/10;
+path.digits && path.digits(1);
+const clip = d3.geoPath(proj.clipExtent([[vb[0]-40,vb[1]-40],[vb[0]+vb[2]+40,vb[1]+vb[3]+40]]));
+clip.digits && clip.digits(1);
+const land = [];
+for (const f of fc.features){
+  const d = clip(f); if(!d) continue;
+  const c = d3.geoCentroid(f);
+  land.push({c:f.cc, g:f.cc? (dlcOf(f.cc,c[0],c[1])?1:0):0, d});
+}
+// 道路
+const roadsFile = process.argv[2];
+const R = JSON.parse(fs.readFileSync(roadsFile,'utf8'));
+const roads=[], ferries=[];
+const inBox=(lon,lat)=>lon>-25&&lon<45&&lat>34&&lat<72;
+const countryAt = (pt)=>{ for(const f of fc.features){ if(f.cc && d3.geoContains(f,pt)) return f.cc; } return null; };
+for (const f of R.features){
+  const p=f.properties; const g=f.geometry; if(!g) continue;
+  const lines = g.type==='LineString'?[g.coordinates]:g.coordinates;
+  const mid = lines[0][Math.floor(lines[0].length/2)];
+  if(!inBox(mid[0],mid[1])) continue;
+  if(p.type && p.type.startsWith('Ferry')){ const d=clip(g); if(d) ferries.push(d); continue; }
+  const major = p.expressway===1 || p.type==='Major Highway';
+  const second = p.type==='Secondary Highway';
+  if(!major && !second) continue;
+  const cc = countryAt(mid); if(!cc) continue;
+  const dlc = dlcOf(cc, mid[0], mid[1]); if(!dlc) continue;
+  // 高速道路が少ない地域（北欧の北部、アイスランドなど）は主要な一般道も描く
+  if(!major && !['nordic','iceland','baltic','black','balkans','greece','scan','ireland'].includes(dlc)) continue;
+  const d = clip(g); if(!d) continue;
+  roads.push({d, dlc, e:p.label||'', n:p.label2||'', x:p.expressway?2:(major?1:0), cc});
+}
+// 都市
+const src = JSON.parse(fs.readFileSync(root+'data/cities_src.json','utf8')).cities;
+const cities = src.map(a=>{const [g,ja,en,cc,dlc,lat,lon,port,up]=a; const [x,y]=proj([lon,lat]);
+  return {id:g.toLowerCase().normalize('NFD').replace(/[^a-z]/g,''), g, ja, en, cc, dlc, lat, lon, x:r1(x), y:r1(y), port:port?1:0, up:up?1:0};});
+// 景色ポイントの座標
+const vm = await import('vm'); const ctx={window:{}}; vm.runInNewContext(fs.readFileSync(root+'data/points.js','utf8'),ctx);
+const pxy={}; for(const q of ctx.window.POINTS){const [x,y]=proj([q.lon,q.lat]); pxy[q.id]=[r1(x),r1(y)];}
+fs.writeFileSync(root+'data/points_xy.js','window.PXY='+JSON.stringify(pxy));
+fs.writeFileSync(root+'data/map.js', 'window.MAP='+JSON.stringify({vb, land, roads, ferries}));
+fs.writeFileSync(root+'data/cities.js', 'window.CITIES='+JSON.stringify(cities));
+const cnt={}; roads.forEach(r=>cnt[r.dlc]=(cnt[r.dlc]||0)+1);
+console.log('vb',vb,'land',land.length,'roads',roads.length,'ferries',ferries.length,'cities',cities.length, cnt);
+console.log('bytes', fs.statSync(root+'data/map.js').size);

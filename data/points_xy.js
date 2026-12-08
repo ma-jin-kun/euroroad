@@ -1,0 +1,1 @@
+window.PXY={"brenner":[396.7,576.4],"carrara":[373.1,644.1],"irongates":[580.5,618.4],"bran":[623.9,591.1],"cernavoda":[672.5,609.4],"tromso":[462.1,42.7],"mabodalen":[349,259.3],"marienborn":[392,454.6],"afsluitdijk":[308.2,431],"oresund":[415.7,375.1]}

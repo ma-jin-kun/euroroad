@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ヨーロッパ高速道路</title>
+<style>
+/* VOICE: トラックのゲームで遊ぶ人が、走った場所の現実の地理と歴史を知るための落ち着いた地図帳。euroシリーズと同じ紙と墨の調子。
+   COLOUR: 道路は追加マップ（DLC）ごとの色。発売前の地域は点線で薄く。見出しは明朝、本文はゴシック。
+   LAYOUT: 地図の画面は左に一覧、右に地図。狭い画面では地図が上。詳しい情報は右（狭い画面では下）のカードで。 */
+:root{--ink:#1f2226;--ink2:#3a3f46;--muted:#5f656e;--paper:#f6f3ec;--card:#fffdf9;--line:#ddd5c6;--line2:#ebe5d9;--accent:#c8372d;--accent-d:#9e261e;--sea:#dde9ef;--land:#fffdf8;--out:#e9e4da;--r:10px;
+--sans:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP","Yu Gothic UI","Yu Gothic","Meiryo",system-ui,sans-serif;--serif:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 var(--sans);-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--accent-d)}
+h1,h2,h3{font-family:var(--serif);line-height:1.3;text-wrap:balance}
+:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
+.muted{color:var(--muted)}.small{font-size:13px}
+.flag{width:20px;height:14px;border-radius:2px;vertical-align:-2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+#hd{position:sticky;top:0;z-index:50;min-height:52px;background:#1f2226;color:#f4efe6;display:flex;align-items:center;gap:12px;padding:0 12px;flex-wrap:wrap}
+#hd .logo{font-family:var(--serif);text-decoration:none;color:inherit;white-space:nowrap}#hd .logo b{color:#ff6b5e;font-size:20px}
+#nav{display:flex;gap:2px;flex:1;overflow-x:auto}#nav a{color:#d9d2c5;text-decoration:none;font-size:14px;padding:6px 10px;border-radius:6px;white-space:nowrap}
+#nav a.on{background:#f4efe6;color:#1f2226;font-weight:700}
+.sw{display:flex;border:1px solid #5a5f66;border-radius:999px;padding:2px}.sw button{border:0;background:none;color:#d9d2c5;border-radius:999px;padding:3px 12px;font-size:14px}
+.sw button[aria-pressed=true]{background:#f4efe6;color:#1f2226;font-weight:700}
+main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}.view{display:none}.view.on{display:block}
+.proto{font-size:13px;color:var(--muted);margin:0 0 8px}
+/* 地図 */
+.mapwrap{display:grid;grid-template-columns:280px minmax(0,1fr) 340px;gap:12px;height:calc(100vh - 120px);min-height:520px}
+@media (max-width:1100px){.mapwrap{grid-template-columns:1fr;height:auto}.mapbox{height:68vh}.side{max-height:50vh}}
+.side,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:auto;padding:10px 12px}
+.mapbox{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;touch-action:none}
+#svg{width:100%;height:100%;display:block;cursor:grab}
+#svg path{vector-effect:non-scaling-stroke}#svg .ld{fill:var(--out);stroke:#fff;stroke-width:.6}#svg .ld.g{fill:var(--land);stroke:#c9c0ae}
+#svg .rd{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#svg .fe{fill:none;stroke:#3d7ea6;stroke-width:.8;stroke-dasharray:3 2;opacity:.8}
+#svg .ct{stroke:#1f2226;fill:#fffdf9;cursor:pointer}#svg .ct.up{opacity:.45;stroke-dasharray:1 1}#svg .ct.sel{fill:var(--accent)}
+#svg .pt{fill:#f0b429;stroke:#1f2226;cursor:pointer}#svg .pt.done{fill:#5aa469}
+#svg text{paint-order:stroke;stroke:#fffdf9;stroke-width:.25em;fill:var(--ink2);pointer-events:none}
+.tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}
+.tools button{background:var(--card);border:1px solid var(--line);border-radius:8px;min-width:36px;min-height:36px;padding:2px 8px;font-size:14px}
+#leaf{position:absolute;inset:0;display:none}
+.leg{display:flex;flex-direction:column;gap:2px;margin:6px 0 10px}
+.leg label{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
+.leg i{display:inline-block;width:22px;height:4px;border-radius:2px}.leg i.up{background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)!important}
+.side h3{font-size:15px;margin:12px 0 4px}
+.side input[type=search]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.clist button{display:block;width:100%;text-align:left;border:0;background:none;padding:3px 4px;border-radius:6px;font-size:14px}
+.clist button:hover{background:var(--line2)}
+.card h2{margin:4px 0 2px;font-size:22px}.card .sub{color:var(--muted);font-size:14px;margin-bottom:8px}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 4px 2px 0;background:var(--paper)}
+.tag.cur{border-color:#2f6fb1;color:#2f6fb1}
+.links{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.links a{font-size:14px;border:1px solid var(--line);border-radius:8px;padding:3px 10px;text-decoration:none;background:var(--paper)}
+.quiz button{display:block;width:100%;text-align:left;margin:4px 0;border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:6px 10px}
+.quiz button.ok{background:#e3f1e5;border-color:#5aa469}.quiz button.ng{background:#f8e1de;border-color:var(--accent)}
+.rec{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px}
+.pcard h3{margin:0 0 4px;font-size:18px}
+footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header id="hd">
+  <a class="logo" href="#map"><b data-t="logo1">ヨーロッパ</b> <span data-t="logo2">高速道路</span></a>
+  <nav id="nav"><a href="#map" data-t="nMap">地図</a><a href="#points" data-t="nPts">景色ポイント</a><a href="#record" data-t="nRec">学習の記録</a><a href="#sources" data-t="nSrc">出典</a></nav>
+  <div class="sw" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">日本語</button><button id="l-en" aria-pressed="false">English</button></div>
+</header>
+<main>
+<section class="view" id="v-map">
+  <p class="proto" data-t="proto">試作版：道路の線はNatural Earthの概略データで、追加マップ（DLC）の色分けは国や地域単位のおおよそです。</p>
+  <div class="mapwrap">
+    <div class="side">
+      <h3 data-t="dlcH">追加マップ（DLC）</h3>
+      <div class="leg" id="leg"></div>
+      <label class="small"><input type="checkbox" id="showPts" checked> <span data-t="ptsShow">景色ポイントを表示</span></label>
+      <h3 data-t="cityH">主な都市</h3>
+      <input type="search" id="q" data-tp="search" placeholder="都市名でさがす">
+      <div class="clist" id="clist"></div>
+    </div>
+    <div class="mapbox" id="mapbox">
+      <svg id="svg" role="img" aria-label="ヨーロッパの高速道路の地図"></svg>
+      <div id="leaf"></div>
+      <div class="tools"><button id="zin" aria-label="拡大">＋</button><button id="zout" aria-label="縮小">－</button><button id="zall" data-t="all">全体</button><button id="osm" data-t="osm">くわしい道路地図</button></div>
+    </div>
+    <div class="card" id="card"></div>
+  </div>
+</section>
+<section class="view" id="v-points">
+  <h1 data-t="ptsH">景色ポイント</h1>
+  <p data-t="ptsLead">ゲームで通る場所の、現実の地理と歴史。各ポイントに、中学・高校の社会科のどの単元とつながるかを書いています。</p>
+  <div class="grid" id="pgrid"></div>
+</section>
+<section class="view" id="v-record">
+  <h1 data-t="recH">学習の記録</h1>
+  <div id="recbox"></div>
+</section>
+<section class="view" id="v-sources">
+  <h1 data-t="srcH">出典</h1>
+  <ul>
+    <li>白地図：Natural Earth（world-atlas）</li>
+    <li>道路とフェリー航路：Natural Earth「Roads」（ne_10m_roads、パブリックドメイン）</li>
+    <li>くわしい道路地図：地図データ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> の貢献者、表示のしくみ <a href="https://leafletjs.com/">Leaflet</a></li>
+    <li>国旗：<a href="https://github.com/lipis/flag-icons">flag-icons</a>（MIT）</li>
+    <li>ゲームの都市・ビューポイント・実績：<a href="https://trucksimulator.wiki.gg/">Truck Simulator Wiki</a>、<a href="https://wikiwiki.jp/ets2steam/">ETS2 Steam版 日本語wiki</a></li>
+    <li>解説：Wikipedia（日本語版・英語版）の各記事</li>
+  </ul>
+</section>
+</main>
+<footer data-t="foot">非公式のファン制作です。SCS Software および Euro Truck Simulator 2 とは関係ありません。ゲームの画像やロゴは使っていません。</footer>
+<script src="data/map.js"></script><script src="data/cities.js"></script><script src="data/points.js"></script><script src="data/points_xy.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const T={logo1:["ヨーロッパ","Europe"],logo2:["高速道路","Road Atlas"],nMap:["地図","Map"],nPts:["景色ポイント","Landmarks"],nRec:["学習の記録","My record"],nSrc:["出典","Sources"],
+proto:["試作版：道路の線はNatural Earthの概略データで、追加マップ（DLC）の色分けは国や地域単位のおおよそです。","Prototype: roads are simplified Natural Earth data; DLC colours are approximate, by country or region."],
+dlcH:["追加マップ（DLC）","Map DLC"],ptsShow:["景色ポイントを表示","Show landmarks"],cityH:["主な都市","Main cities"],search:["都市名でさがす","Search cities"],all:["全体","All"],osm:["くわしい道路地図","Detailed map"],white:["白地図にもどる","Back"],
+ptsH:["景色ポイント","Landmarks"],ptsLead:["ゲームで通る場所の、現実の地理と歴史。各ポイントに、中学・高校の社会科のどの単元とつながるかを書いています。","Real geography and history along the game's roads. Long texts are in Japanese only; use the English Wikipedia links."],
+recH:["学習の記録","My record"],srcH:["出典","Sources"],
+foot:["非公式のファン制作です。SCS Software および Euro Truck Simulator 2 とは関係ありません。ゲームの画像やロゴは使っていません。","Unofficial fan-made learning app. Not affiliated with SCS Software or Euro Truck Simulator 2. No game images or logos are used."],
+gname:["ゲーム内の表記","In-game name"],dlc:["収録","DLC"],port:["フェリー港","Ferry port"],up:["発売前（予定）","Upcoming"],gmap:["Googleマップ","Google Maps"],sv:["ストリートビュー","Street View"],wja:["Wikipedia（日本語）","Wikipedia (JA)"],wen:["Wikipedia（英語）","Wikipedia (EN)"],
+cur:["社会科の単元","Curriculum (Japan)"],quiz:["確認クイズ","Quiz"],jaonly:["解説は日本語のみです。","Description is available in Japanese only."],
+gvp:["ゲームのビューポイント","In-game viewpoint"],gach:["ゲームの実績の対象","In-game achievement"],groad:["ゲームの道路沿い（要確認）","Along a game road (to verify)"],
+pick:["地図の都市や★をタップしてください。","Tap a city or ★ on the map."],chk:["ゲーム収録・DLCは確認中","In-game status not yet verified"]};
+const DLC=[["base","基本マップ","Base game","#1f2226"],["east","Going East!","Going East!","#8e5a2b"],["scan","Scandinavia","Scandinavia","#2f6fb1"],["fr","Vive la France !","Vive la France !","#3a5ba0"],["it","Italia","Italia","#2e8b57"],["baltic","Beyond the Baltic Sea","Beyond the Baltic Sea","#0f8b8d"],["black","Road to the Black Sea","Road to the Black Sea","#c8372d"],["iberia","Iberia","Iberia","#d98a1c"],["balkans","West Balkans","West Balkans","#7b4ea3"],["greece","Greece","Greece","#1f8fd1"],["nordic","Nordic Horizons","Nordic Horizons","#4c9a2a"],["iceland","Iceland","Iceland","#b5487a"],["anatolia","Soul of Anatolia（予定）","Soul of Anatolia (upcoming)","#c8372d",1],["ireland","The Isle of Ireland（予定）","The Isle of Ireland (upcoming)","#2e8b57",1]];
+const DC=Object.fromEntries(DLC.map(d=>[d[0],d]));
+const CN={gb:["イギリス","United Kingdom"],de:["ドイツ","Germany"],fr:["フランス","France"],nl:["オランダ","Netherlands"],be:["ベルギー","Belgium"],lu:["ルクセンブルク","Luxembourg"],ch:["スイス","Switzerland"],at:["オーストリア","Austria"],it:["イタリア","Italy"],cz:["チェコ","Czechia"],pl:["ポーランド","Poland"],sk:["スロバキア","Slovakia"],hu:["ハンガリー","Hungary"],dk:["デンマーク","Denmark"],se:["スウェーデン","Sweden"],no:["ノルウェー","Norway"],fi:["フィンランド","Finland"],ee:["エストニア","Estonia"],lv:["ラトビア","Latvia"],lt:["リトアニア","Lithuania"],ru:["ロシア","Russia"],ro:["ルーマニア","Romania"],bg:["ブルガリア","Bulgaria"],tr:["トルコ","Türkiye"],es:["スペイン","Spain"],pt:["ポルトガル","Portugal"],si:["スロベニア","Slovenia"],hr:["クロアチア","Croatia"],ba:["ボスニア・ヘルツェゴビナ","Bosnia and Herzegovina"],rs:["セルビア","Serbia"],me:["モンテネグロ","Montenegro"],al:["アルバニア","Albania"],mk:["北マケドニア","North Macedonia"],gr:["ギリシャ","Greece"],is:["アイスランド","Iceland"],ie:["アイルランド","Ireland"]};
+let L=0;try{L=localStorage.getItem('er_lang')==='en'?1:0}catch(e){}
+const t=k=>(T[k]||[k,k])[L];
+const flag=cc=>`<img class="flag" src="flags/${cc}.svg" alt="" onerror="this.remove()">`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const gmap=(la,lo)=>`https://www.google.com/maps/search/?api=1&query=${la}%2C${lo}`;
+const gsv=(la,lo)=>`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${la}%2C${lo}`;
+const wiki=(l,a)=>`https://${l}.wikipedia.org/wiki/${encodeURIComponent(a.replace(/ /g,'_'))}`;
+const ext=(u,s)=>`<a href="${u}" target="_blank" rel="noopener">${s}</a>`;
+// 学習の記録（この端末のブラウザだけに保存）
+let REC={read:{},quiz:{}};try{REC=JSON.parse(localStorage.getItem('er_rec'))||REC}catch(e){}
+const saveRec=()=>{try{localStorage.setItem('er_rec',JSON.stringify(REC))}catch(e){}};
+// 言語
+function applyLang(){document.documentElement.lang=L?'en':'ja';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+  $('#l-ja').setAttribute('aria-pressed',!L);$('#l-en').setAttribute('aria-pressed',!!L);
+  buildLegend();buildList();drawLabels();renderCard();buildPoints();buildRec();}
+$('#l-ja').onclick=()=>{L=0;try{localStorage.setItem('er_lang','ja')}catch(e){}applyLang()};
+$('#l-en').onclick=()=>{L=1;try{localStorage.setItem('er_lang','en')}catch(e){}applyLang()};
+// 地図
+const M=window.MAP,C=window.CITIES,P=window.POINTS;const svg=$('#svg');let vb=[...M.vb];
+const off=new Set();try{(JSON.parse(localStorage.getItem('er_off'))||[]).forEach(x=>off.add(x))}catch(e){}
+function draw(){let h='';for(const l of M.land)h+=`<path class="ld${l.g?' g':''}" d="${l.d}"/>`;
+  h+=`<g id="gfe">${M.ferries.map(d=>`<path class="fe" d="${d}"/>`).join('')}</g><g id="grd">`;
+  for(const r of M.roads){const d=DC[r.dlc];h+=`<path class="rd" data-d="${r.dlc}" d="${r.d}" stroke="${d[3]}" stroke-width="${r.x==2?2:r.x==1?1.4:1}"${d[4]?' stroke-dasharray="3 2" opacity=".5"':''}/>`;}
+  h+='</g><g id="gct">';for(const c of C)h+=`<circle class="ct${c.up?' up':''}" data-c="${c.id}" cx="${c.x}" cy="${c.y}" r="2.6" stroke-width=".8"/>`;
+  h+='</g><g id="glb"></g><g id="gpt">';for(const p of P){const[x,y]=xy(p.lat,p.lon,p.id);h+=`<path class="pt" data-p="${p.id}" transform="translate(${x},${y})" d="M0,-4.5L1.3,-1.4L4.5,-1.4L1.9,0.6L2.8,3.8L0,1.9L-2.8,3.8L-1.9,0.6L-4.5,-1.4L-1.3,-1.4Z" stroke-width=".5"/>`;}
+  svg.innerHTML=h+'</g>';setVB();applyOff();}
+// 景色ポイントの座標は tools/build_map.mjs が data/points_xy.js に書く
+const xy=(la,lo,id)=>window.PXY[id];
+function drawLabels(){const z=M.vb[2]/vb[2];let h='';for(const c of C){if(z<1.8&&!['London','Paris','Berlin','Madrid','Roma','Wien','Warszawa','Stockholm','Oslo','Helsinki','İstanbul','Athina','București','Lisboa','Reykjavík','Beograd','Praha','Budapest','København','Ankara','Dublin','Tromsø'].includes(c.g))continue;
+  const k=px();h+=`<text x="${c.x+6*k}" y="${c.y+4*k}">${esc(L?c.g:c.ja)}</text>`;}$('#glb').innerHTML=h;$('#glb').setAttribute('font-size',12*px());}
+// 画面1pxが地図の何単位か（文字や点の大きさを画面上で一定にするため）
+function px(){const r=svg.getBoundingClientRect();return r.width?Math.max(vb[2]/r.width,vb[3]/r.height):1;}
+function setVB(){svg.setAttribute('viewBox',vb.join(' '));const k=px();
+  svg.querySelectorAll('.ct').forEach(e=>{e.setAttribute('r',4*k);e.setAttribute('stroke-width',1.3*k)});
+  svg.querySelectorAll('.pt').forEach(e=>{const m=e.getAttribute('transform').match(/translate\(([^)]+)\)/)[0];e.setAttribute('transform',m+` scale(${1.6*k})`)});drawLabels();}
+addEventListener('resize',()=>setVB());
+function zoom(f,cx,cy){const w=vb[2]*f,h=vb[3]*f;if(w>M.vb[2]*1.2||w<M.vb[2]/14)return;cx??=vb[0]+vb[2]/2;cy??=vb[1]+vb[3]/2;vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,w,h];setVB();}
+function toSvg(e){const r=svg.getBoundingClientRect(),s=Math.max(vb[2]/r.width,vb[3]/r.height);const ox=(r.width*s-vb[2])/2,oy=(r.height*s-vb[3])/2;return[vb[0]-ox+(e.clientX-r.left)*s,vb[1]-oy+(e.clientY-r.top)*s,s];}
+svg.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toSvg(e);zoom(e.deltaY>0?1.2:1/1.2,x,y)},{passive:false});
+let drag=null;svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:[...vb],m:0};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const[, ,s]=toSvg(e);const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.m=1;vb[0]=drag.v[0]-dx*s;vb[1]=drag.v[1]-dy*s;setVB()});
+svg.addEventListener('pointerup',e=>{const moved=drag&&drag.m;drag=null;if(moved)return;const el=document.elementFromPoint(e.clientX,e.clientY);
+  if(el&&el.dataset.c)select({c:el.dataset.c});else if(el&&el.dataset.p)select({p:el.dataset.p});});
+$('#zin').onclick=()=>zoom(1/1.5);$('#zout').onclick=()=>zoom(1.5);$('#zall').onclick=()=>{vb=[...M.vb];setVB()};
+function applyOff(){svg.querySelectorAll('#grd path').forEach(p=>p.style.display=off.has(p.dataset.d)?'none':'');
+  C.forEach(c=>{const e=svg.querySelector(`[data-c="${c.id}"]`);if(e)e.style.display=off.has(c.dlc)?'none':''});
+  $('#gpt').style.display=$('#showPts').checked?'':'none';try{localStorage.setItem('er_off',JSON.stringify([...off]))}catch(e){}}
+$('#showPts').onchange=applyOff;
+function buildLegend(){$('#leg').innerHTML=DLC.map(d=>`<label style="color:${d[3]}"><input type="checkbox" data-dl="${d[0]}" ${off.has(d[0])?'':'checked'}><i class="${d[4]?'up':''}" style="background:${d[3]}"></i><span style="color:var(--ink)">${esc(d[1+L])}</span></label>`).join('');
+  $('#leg').querySelectorAll('input').forEach(i=>i.onchange=()=>{i.checked?off.delete(i.dataset.dl):off.add(i.dataset.dl);applyOff()});}
+function buildList(){const q=($('#q').value||'').trim().toLowerCase();const by={};
+  for(const c of C){if(q&&!(c.g+c.ja+c.en).toLowerCase().includes(q))continue;(by[c.cc]=by[c.cc]||[]).push(c);}
+  $('#clist').innerHTML=Object.keys(by).map(cc=>`<div class="small muted" style="margin-top:6px">${flag(cc)} ${esc((CN[cc]||[cc,cc])[L])}</div>`+by[cc].map(c=>`<button data-c="${c.id}">${esc(L?c.g:c.ja+'（'+c.g+'）')}${c.up?' <span class="small muted">'+t('up')+'</span>':''}</button>`).join('')).join('');
+  $('#clist').querySelectorAll('button').forEach(b=>b.onclick=()=>select({c:b.dataset.c},1));}
+$('#q').oninput=buildList;
+let sel=null;
+function select(s,fly){sel=s;svg.querySelectorAll('.ct.sel').forEach(e=>e.classList.remove('sel'));
+  if(s.c){const c=C.find(x=>x.id===s.c);svg.querySelector(`[data-c="${s.c}"]`)?.classList.add('sel');if(fly){const w=M.vb[2]/4;vb=[c.x-w/2,c.y-w*M.vb[3]/M.vb[2]/2,w,w*M.vb[3]/M.vb[2]];setVB();}}
+  if(s.p){REC.read[s.p]=1;saveRec();svg.querySelector(`[data-p="${s.p}"]`)?.classList.add('done');}
+  renderCard();if(leafOn)leafSel();}
+function cityCard(c){const d=DC[c.dlc];
+  return `<div class="sub">${flag(c.cc)} ${esc((CN[c.cc]||[c.cc,c.cc])[L])}</div><h2>${esc(L?c.en:c.ja)}</h2>
+  <p>${t('gname')}：<b>${esc(c.g)}</b>${L?'':'<br>英語名：'+esc(c.en)}</p>
+  <p><span class="tag" style="border-color:${d[3]};color:${d[3]}">${t('dlc')}：${esc(d[1+L])}</span>${c.port?`<span class="tag">⛴ ${t('port')}</span>`:''}${c.up?`<span class="tag">${t('up')}</span>`:''}</p>
+  <div class="links">${ext(gmap(c.lat,c.lon),t('gmap'))}${ext(gsv(c.lat,c.lon),t('sv'))}${ext(wiki('ja',c.ja),t('wja'))}${ext(wiki('en',c.en),t('wen'))}</div>
+  <p class="small muted">${t('chk')}</p>`;}
+function pointCard(p){const g={vp:'gvp',ach:'gach',road:'groad'}[p.game];
+  return `<div class="sub">${flag(p.cc)} ${esc((CN[p.cc]||[p.cc,p.cc])[L])}・<span style="color:${DC[p.dlc][3]}">${esc(DC[p.dlc][1+L])}</span></div><h2>★ ${esc(L?p.en:p.ja)}</h2>
+  <p><span class="tag">${t(g)}</span></p>${L?`<p class="small muted">${t('jaonly')}</p>`:`<p>${esc(p.txt)}</p>`}
+  <h3 class="small">${t('cur')}</h3><div>${p.cur.map(x=>`<span class="tag cur">${esc(x)}</span>`).join('')}</div>
+  <div class="links">${ext(gmap(p.lat,p.lon),t('gmap'))}${ext(gsv(p.lat,p.lon),t('sv'))}${p.wj?ext(wiki('ja',p.wj),t('wja')):''}${ext(wiki('en',p.we),t('wen'))}</div>
+  ${L?'':quizHtml(p)}`;}
+function quizHtml(p){const[q,...a]=p.q;const order=[...a.keys()].sort((x,y)=>((x*7+p.id.length)%3)-((y*7+p.id.length)%3));
+  return `<div class="quiz" data-q="${p.id}"><h3 class="small">${t('quiz')}</h3><p>${esc(q)}</p>${order.map(i=>`<button data-i="${i}">${esc(a[i])}</button>`).join('')}</div>`;}
+function bindQuiz(root){root.querySelectorAll('.quiz').forEach(qz=>qz.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.i==='0';
+  qz.querySelectorAll('button').forEach(x=>{if(x.dataset.i==='0')x.classList.add('ok')});if(!ok)b.classList.add('ng');REC.quiz[qz.dataset.q]=ok?1:0;REC.read[qz.dataset.q]=1;saveRec();buildRec();}));}
+function renderCard(){const el=$('#card');if(!sel){el.innerHTML=`<p class="muted">${t('pick')}</p>`;return;}
+  el.innerHTML=sel.c?cityCard(C.find(x=>x.id===sel.c)):pointCard(P.find(x=>x.id===sel.p));bindQuiz(el);}
+function buildPoints(){$('#pgrid').innerHTML=P.map(p=>`<div class="pcard">${pointCard(p)}</div>`).join('');bindQuiz($('#pgrid'));}
+function buildRec(){const n=P.length,r=P.filter(p=>REC.read[p.id]).length,q=P.filter(p=>REC.quiz[p.id]).length;
+  const tags={};P.filter(p=>REC.read[p.id]).forEach(p=>p.cur.forEach(c=>tags[c]=(tags[c]||0)+1));
+  $('#recbox').innerHTML=`<div class="rec"><p style="font-size:20px">${L?`Read ${r} / ${n} landmarks, quiz ${q} correct`:`景色ポイント ${r} / ${n} 件を読み、クイズに ${q} 問正解`}</p>
+  <h3>${L?'Curriculum units covered':'学んだ単元'}</h3>${Object.keys(tags).length?Object.entries(tags).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="tag cur">${esc(k)}（${v}）</span>`).join(''):`<p class="muted">${L?'Nothing yet.':'まだありません。'}</p>`}
+  <p class="small muted">${L?'Saved only in this browser.':'記録はこの端末のブラウザだけに保存されます。'}</p></div>`;}
+// くわしい道路地図（OpenStreetMap）
+let leafOn=0,lm=null,lmk=null;
+function loadLeaflet(cb){if(window.L&&window.L.map)return cb();const c=document.createElement('link');c.rel='stylesheet';c.href='vendor/leaflet.css';document.head.appendChild(c);const s=document.createElement('script');s.src='vendor/leaflet.js';s.onload=cb;document.head.appendChild(s);}
+$('#osm').onclick=()=>{leafOn=!leafOn;$('#leaf').style.display=leafOn?'block':'none';$('#osm').textContent=t(leafOn?'white':'osm');
+  if(leafOn)loadLeaflet(()=>{if(!lm){lm=L.map('leaf').setView([50,12],5);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'© OpenStreetMap contributors'}).addTo(lm);
+    C.forEach(c=>window.L.circleMarker([c.lat,c.lon],{radius:5,color:'#1f2226',weight:1.5,fillColor:'#fffdf9',fillOpacity:1}).bindTooltip(c.g).on('click',()=>select({c:c.id})).addTo(lm));
+    P.forEach(p=>window.L.circleMarker([p.lat,p.lon],{radius:6,color:'#1f2226',weight:1,fillColor:'#f0b429',fillOpacity:1}).bindTooltip('★ '+p.ja).on('click',()=>select({p:p.id})).addTo(lm));}
+    lm.invalidateSize();leafSel();});};
+function leafSel(){if(!lm||!sel)return;const o=sel.c?C.find(x=>x.id===sel.c):P.find(x=>x.id===sel.p);lm.setView([o.lat,o.lon],sel.c?11:12);}
+// 画面の切り替え
+function route(){const h=(location.hash||'#map').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(!document.querySelector('.view.on'))$('#v-map').classList.add('on');}
+addEventListener('hashchange',route);
+draw();P.forEach(p=>{if(REC.read[p.id])svg.querySelector(`[data-p="${p.id}"]`)?.classList.add('done')});applyLang();route();
+</script>
+</body>
+</html>
