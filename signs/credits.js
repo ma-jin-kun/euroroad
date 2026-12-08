@@ -7,6 +7,13 @@ window.SIGN_CREDITS={
   "page": "https://commons.wikimedia.org/wiki/File:Zeichen_268_-_Schneeketten_sind_vorgeschrieben,_StVO_1992.svg",
   "q": "Zeichen 268 Schneeketten vorgeschrieben"
  },
+ "countdown": {
+  "by": "Andreas06; aktuelle, vollständig neu erstellte Datei: Mediatus",
+  "file": "Zeichen 450 - Ankündigungsbake auf Autobahnen, StVO 1970.svg",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Zeichen_450_-_Ank%C3%BCndigungsbake_auf_Autobahnen,_StVO_1970.svg",
+  "q": "Ankündigungsbake Zeichen 450"
+ },
  "crossing": {
   "by": "Interpretiert und digital gezeichnet durch MarianSigler and Mediatus",
   "file": "Zeichen 102 - Kreuzung oder Einmündung mit Vorfahrt von rechts, StVO 1970.svg",
@@ -92,10 +99,10 @@ window.SIGN_CREDITS={
   "q": "Zeichen 306 Vorfahrtstraße"
  },
  "priority-end": {
-  "by": "2006: ursprüngliche Datei: Andreas 06; 2017: komplett neue und authentisch gestaltete Datei: nach den historischen Vorga",
-  "file": "Zeichen 307 - Ende der Vorfahrtstraße, StVO 1981.svg",
+  "by": "Mediatus",
+  "file": "Zeichen 307 - Ende der Vorfahrtstraße, StVO 1970.svg",
   "lic": "Public domain",
-  "page": "https://commons.wikimedia.org/wiki/File:Zeichen_307_-_Ende_der_Vorfahrtstra%C3%9Fe,_StVO_1981.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zeichen_307_-_Ende_der_Vorfahrtstra%C3%9Fe,_StVO_1970.svg",
   "q": "Zeichen 307 Ende der Vorfahrtstraße"
  },
  "rock": {
@@ -139,6 +146,13 @@ window.SIGN_CREDITS={
   "lic": "Public domain",
   "page": "https://commons.wikimedia.org/wiki/File:Zeichen_206_-_Halt!_Vorfahrt_gew%C3%A4hren!_StVO_1970.svg",
   "q": "Zeichen 206 Halt Vorfahrt gewähren"
+ },
+ "weight": {
+  "by": "Nach den amtlichen Vorgaben digital umgesetzt durch: Mediatus",
+  "file": "Zeichen 262-5,5 - Verbot für Fahrzeuge über angegebene tatsächliche Masse, StVO 2017.svg",
+  "lic": "Public domain",
+  "page": "https://commons.wikimedia.org/wiki/File:Zeichen_262-5,5_-_Verbot_f%C3%BCr_Fahrzeuge_%C3%BCber_angegebene_tats%C3%A4chliche_Masse,_StVO_2017.svg",
+  "q": "Zeichen 262 Verbot für Fahrzeuge tatsächliche Masse"
  },
  "wind": {
   "by": "Andreas06, Bigbossfarin and Mediatus",
