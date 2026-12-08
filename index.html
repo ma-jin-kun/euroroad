@@ -154,6 +154,7 @@ footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--mu
   <div class="game-box" id="rugame"></div>
   <div class="tblwrap"><table class="rtab" id="rutab"></table></div>
   <p class="small muted" data-t="ruNote">※は、出典の表で直接確かめられなかったもの（一般に知られた規則）です。</p>
+  <div class="pcard" style="margin-top:14px" id="rustop"></div>
   <h3 class="small" data-t="srcH2">出典</h3><ol class="small" id="rusrc"></ol>
 </section>
 <section class="view" id="v-quiz">
@@ -372,6 +373,10 @@ function buildRules(){const R=window.RULES||[],SRC=window.RULE_SRC||{};
   const H=L?['Country','Truck limit on motorways','Sunday / holiday bans','Daytime lights','Winter equipment','Drives on']:['国','トラックの高速道路の制限速度','日曜・祝日などの走行禁止','昼間のライト','冬の装備','通行'];
   const jo=x=>L&&x!=='—'?'<span class="muted">(JA only) </span>'+esc(x):esc(x);
   $('#rutab').innerHTML=`<tr>${H.map(h=>`<th>${h}</th>`).join('')}</tr>`+R.map(r=>`<tr><td class="n">${flag(r.cc)} ${esc((CN[r.cc]||[r.cc,r.cc])[L])}</td><td>${r.sp?`<span class="sp">${r.sp}</span> km/h`:'—'}${r.note?`<br><span class="small muted">${esc(r.note)}</span>`:''}</td><td>${jo(r.ban)}</td><td>${jo(r.lt)}</td><td>${jo(r.wt)}</td><td>${L?(r.side==='左'?'Left':'Right'):esc(r.side)}</td></tr>`).join('');
+  $('#rustop').innerHTML=L?`<h3>Truck stops and rest</h3><p class="small">Japanese only for now. EU rules: 45 min break after 4.5 h of driving, 9 h daily driving, 11 h daily rest. Germany signposts 'Autohof' truck stops near motorway exits.</p>`:`<h3>トラックの休憩所と休み方</h3>
+  <p class="small"><b>休み方のルール：</b>EUでは、4時間半運転したら45分休み、1日の運転は原則9時間まで、1日の休息は原則11時間です。長距離の運転手は、運転席の後ろのベッドで眠りながら何日も走り続けます。ただし、週に一度の長い休み（原則45時間）は、トラックの中ではなく宿泊施設でとるように決められています。</p>
+  <p class="small"><b>休憩所のいろいろ：</b>高速道路には、トイレと駐車場だけの休憩所（ドイツ語でラストプラッツ）と、ガソリンスタンドやレストランのあるサービスエリア（ラストシュテッテ）があります。ドイツには、高速道路の出口のすぐ近くにトラック向けの大きな休憩所「アウトホーフ」があり、青い看板で案内されています。夜は大型トラックの駐車場がいっぱいになりやすく、駐車スペースの不足がヨーロッパ全体の問題になっています。</p>
+  <p class="small"><b>ゲームでは：</b>運転を続けると運転手が疲れ、休憩所やガソリンスタンド、ホテルなどで眠って回復します。ゲームの中では時間が速く進むので、現実の休息時間とは長さが違います。</p>`;
   $('#rusrc').innerHTML=Object.entries(SRC).map(([k,v])=>`<li value="${k}">${ext(v[1],esc(v[0]))}</li>`).join('');}
 function buildRoutes(){$('#rtgrid').innerHTML=ER.map(er=>{const inf=roadInfo(er.id);return `<div class="pcard"><div class="sub small muted">${inf.cc.map(flag).join(' ')}</div><h3>${esc(er.id)} ${esc(L?er.en:er.ja)}</h3><p class="rtfrom">${esc(er.from)} → ${esc(er.to)}</p>
   <p class="small">${esc(L?er.te:er.tx)}</p><p class="small muted">${er.via.map(esc).join(' → ')}</p><button class="big" onclick="goMap({r:'${er.id}'})">${t('onMap')}</button></div>`}).join('');}
