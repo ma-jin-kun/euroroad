@@ -4,14 +4,14 @@
 // 出典は src の番号（下の RULE_SRC）
 window.RULES=[
 {cc:"de",sp:80,ban:"日曜・祝日 0〜22時（7.5t超）。夏は土曜も",lt:"推奨",wt:"冬の路面では冬タイヤが義務※",side:"右",src:[1,2,4,9]},
-{cc:"at",sp:80,ban:"土曜15時〜日曜22時※。毎晩22〜5時も（7.5t超）",lt:"—",wt:"11月〜4月中旬、冬の路面では義務※",side:"右",src:[1,3]},
+{cc:"at",sp:80,ban:"土曜15〜24時と日曜・祝日0〜22時（7.5t超）。毎晩22〜5時も（7.5t超）",lt:"—",wt:"11月〜4月中旬、冬の路面では義務※",side:"右",src:[1,3,12]},
 {cc:"ch",sp:80,ban:"日曜・祝日は終日（3.5t超）。毎晩も夜間禁止※",lt:"—",wt:"—",side:"右",src:[1,4]},
 {cc:"fr",sp:90,ban:"土曜22時〜日曜22時（7.5t超）",lt:"—",wt:"山地の県では冬に装備が義務※",side:"右",src:[1,4]},
 {cc:"it",sp:80,ban:"日曜 9〜22時（夏は7〜22時、7.5t超）",lt:"郊外・高速道路では常時※",wt:"—",side:"右",src:[1,4]},
 {cc:"es",sp:90,ban:"道路・日によって規制（毎年発表）",lt:"—",wt:"—",side:"右",src:[1]},
 {cc:"nl",sp:80,ban:"全国的な規制はなし",lt:"—",wt:"—",side:"右",src:[1,5]},
 {cc:"lu",sp:90,ban:"日曜 0〜21時45分（向かう国の方向で違う）",lt:"—",wt:"—",side:"右",src:[1,4]},
-{cc:"gb",sp:96,ban:"全国的な規制はなし",lt:"—",wt:"—",side:"左",src:[5],note:"96km/h＝60マイル※"},
+{cc:"gb",sp:96,ban:"全国的な規制はなし",lt:"—",wt:"—",side:"左",src:[5,14],note:"96km/h＝60マイル。速度制限装置は56マイル（約90km/h）"},
 {cc:"ie",sp:80,ban:"全国的な規制はなし",lt:"—",wt:"—",side:"左",src:[1,5,8]},
 {cc:"dk",sp:80,ban:"全国的な規制はなし",lt:"常時",wt:"—",side:"右",src:[1,6,7]},
 {cc:"se",sp:80,ban:"全国的な規制はなし",lt:"常時",wt:"12〜3月、冬の路面では冬タイヤが義務※",side:"右",src:[1,5,7]},
@@ -21,7 +21,7 @@ window.RULES=[
 {cc:"lv",sp:null,ban:"全国的な規制はなし",lt:"常時",wt:"—",side:"右",src:[6,7],note:"高速道路がない（郊外の道路は70km/h）"},
 {cc:"ee",sp:null,ban:"—",lt:"常時",wt:"—",side:"右",src:[7]},
 {cc:"pl",sp:80,ban:"祝日とその前日の夜（12t超）、夏の週末※",lt:"—",wt:"—",side:"右",src:[1,4]},
-{cc:"cz",sp:80,ban:"日曜・祝日 13〜22時（7.5t超）※。夏は土曜も",lt:"—",wt:"—",side:"右",src:[1]},
+{cc:"cz",sp:80,ban:"日曜・祝日 13〜22時（7.5t超、高速道路と国道1級）。夏は金曜夜と土曜も",lt:"—",wt:"—",side:"右",src:[1,13]},
 {cc:"sk",sp:80,ban:"日曜・祝日 0〜22時（7.5t超）※",lt:"—",wt:"—",side:"右",src:[1,4]},
 {cc:"hu",sp:80,ban:"日曜・祝日 0〜22時（7.5t超、前日22時から）",lt:"郊外では常時",wt:"—",side:"右",src:[1,6,9]},
 {cc:"si",sp:80,ban:"日曜 8〜22時（7.5t超）、夏は土曜も",lt:"—",wt:"—",side:"右",src:[1,4]},
@@ -40,5 +40,8 @@ window.RULE_SRC={
 8:["EU「Your Europe：Road rules and safety」","https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety"],
 9:["autotraveler.ru「Requirements for using dipped headlights」","https://autotraveler.ru/en/spravka/compulsory-headlights-in-europe.html"],
 10:["Halfords「Driving abroad: unusual rules」","https://blog.halfords.com/driving-abroad-unusual-rules-and-laws/"],
-11:["Gazette「Strange European driving laws」","https://www.gazette-news.co.uk/news/23680221.strange-european-driving-laws-brits-know-risk-fines/"]
+11:["Gazette「Strange European driving laws」","https://www.gazette-news.co.uk/news/23680221.strange-european-driving-laws-brits-know-risk-fines/"],
+12:["オーストリア企業サービスポータル（週末・祝日・夜間の走行禁止）","https://www.usp.gv.at/umwelt-verkehr/verkehr/lkw-fahrverbote/allgemeines-nacht-wochenend-und-feiertagsfahrverbot.html"],
+13:["nakordoni.eu「Truck Driving Bans in the Czech Republic 2026」","https://nakordoni.eu/en/for_truck_drivers/traffic_bans/czech-republic"],
+14:["イギリス運輸省 影響評価（HGVの制限速度）、GOV.UK「HGV speed limit changes」","https://movingon.blog.gov.uk/2015/03/18/reminder-hgv-speed-limit-changes-in-england-and-wales/"]
 };
