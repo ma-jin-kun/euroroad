@@ -32,7 +32,7 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}.view{display:none}.v
 .side,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:auto;padding:10px 12px}
 .mapbox{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;touch-action:none}
 #svg{width:100%;height:100%;display:block;cursor:grab}
-#svg path{vector-effect:non-scaling-stroke}#svg .ld{fill:var(--out);stroke:#fff;stroke-width:.6}#svg .ld.g{fill:var(--land);stroke:#c9c0ae}
+#svg path,#svg polyline{vector-effect:non-scaling-stroke}#svg .ld{fill:var(--out);stroke:#fff;stroke-width:.6}#svg .ld.g{fill:var(--land);stroke:#c9c0ae}
 #svg .rd{fill:none;stroke-linecap:round;stroke-linejoin:round}
 #svg .fe{fill:none;stroke:#3d7ea6;stroke-width:.8;stroke-dasharray:3 2;opacity:.8}
 #svg .ct{stroke:#1f2226;fill:#fffdf9;cursor:pointer}#svg .ct.up{opacity:.45;stroke-dasharray:1 1}#svg .ct.sel{fill:var(--accent)}
@@ -72,13 +72,20 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}.view{display:none}.v
 .sgc svg{width:96px;height:auto;display:block}.sgc h3{margin:0 0 4px;font-size:17px}.sgc p{margin:4px 0;font-size:14px}
 .gm{background:var(--line2);border-radius:8px;padding:4px 8px;font-size:13px}
 .qsign svg{width:110px;height:auto;display:block;margin:4px 0 8px}
+#svg .hit{fill:none;stroke:transparent;stroke-width:12px;pointer-events:stroke;cursor:pointer}
+#svg .hl{fill:none;stroke:#f0b429;stroke-width:7px;stroke-linecap:round;stroke-linejoin:round;opacity:.9}#svg .hl2{fill:none;stroke:#1f2226;stroke-width:2.5px;stroke-linecap:round}
+#svg .psl{fill:none;stroke:#c8372d;stroke-width:4px;stroke-linejoin:round}#svg .psd{fill:#fff;stroke:#c8372d}
+.pscard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin:0 0 14px}
+.pscard h2{font-size:20px;margin:4px 0}.pscard svg{width:100%;height:auto;display:block;max-width:900px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;margin:6px 0}.stats b{font-size:18px}
+.rtfrom{font-size:14px;color:var(--muted)}
 footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header id="hd">
   <a class="logo" href="#map"><b data-t="logo1">ヨーロッパ</b> <span data-t="logo2">高速道路</span></a>
-  <nav id="nav"><a href="#map" data-t="nMap">地図</a><a href="#points" data-t="nPts">景色ポイント</a><a href="#signs" data-t="nSign">標識</a><a href="#quiz" data-t="nQuiz">クイズ</a><a href="#record" data-t="nRec">学習の記録</a><a href="#sources" data-t="nSrc">出典</a></nav>
+  <nav id="nav"><a href="#map" data-t="nMap">地図</a><a href="#points" data-t="nPts">景色ポイント</a><a href="#dlc" data-t="nDlc">追加マップ</a><a href="#routes" data-t="nRoute">名物ルート</a><a href="#passes" data-t="nPass">峠と標高</a><a href="#signs" data-t="nSign">標識</a><a href="#quiz" data-t="nQuiz">クイズ</a><a href="#record" data-t="nRec">学習の記録</a><a href="#sources" data-t="nSrc">出典</a></nav>
   <div class="sw" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">日本語</button><button id="l-en" aria-pressed="false">English</button></div>
 </header>
 <main>
@@ -105,6 +112,21 @@ footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--mu
   <h1 data-t="ptsH">景色ポイント</h1>
   <p data-t="ptsLead">ゲームで通る場所の、現実の地理と歴史。各ポイントに、中学・高校の社会科のどの単元とつながるかを書いています。</p>
   <div class="chips" id="pchips"></div><div class="grid" id="pgrid"></div>
+</section>
+<section class="view" id="v-dlc">
+  <h1 data-t="dlH">追加マップ（DLC）ガイド</h1>
+  <p class="small muted" data-t="dlLead">ゲームの地図は追加マップで広がってきました。それぞれの地域で、どんな地理・歴史のテーマに出会えるかをまとめています（購入をすすめるものではありません）。</p>
+  <div class="grid" id="dlgrid"></div>
+</section>
+<section class="view" id="v-routes">
+  <h1 data-t="rtH">名物ルート（E道路）</h1>
+  <p class="small muted" data-t="rtLead">国をまたいで走る欧州自動車道（E道路）の主な路線です。地図の道路をクリックしても、同じ解説が出ます。</p>
+  <div class="grid" id="rtgrid"></div>
+</section>
+<section class="view" id="v-passes">
+  <h1 data-t="psH">峠と標高</h1>
+  <p class="small muted" data-t="psLead">主な地点の標高を結んだ、おおよその断面図です（縦方向を大きく強調しています）。</p>
+  <div id="psgrid"></div>
 </section>
 <section class="view" id="v-signs">
   <h1 data-t="sgH">道路標識図鑑</h1>
@@ -133,10 +155,10 @@ footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--mu
 </section>
 </main>
 <footer data-t="foot">非公式のファン制作です。SCS Software および Euro Truck Simulator 2 とは関係ありません。ゲームの画像やロゴは使っていません。</footer>
-<script src="data/map.js"></script><script src="data/cities.js"></script><script src="data/points.js"></script><script src="data/points_xy.js"></script><script src="data/signs.js"></script><script src="data/quiz.js"></script>
+<script src="data/map.js"></script><script src="data/cities.js"></script><script src="data/points.js"></script><script src="data/points_xy.js"></script><script src="data/dlcs.js"></script><script src="data/eroutes.js"></script><script src="data/passes.js"></script><script src="data/passes_xy.js"></script><script src="data/signs.js"></script><script src="data/quiz.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const T={logo1:["ヨーロッパ","Europe"],logo2:["高速道路","Road Atlas"],nMap:["地図","Map"],nPts:["景色ポイント","Landmarks"],nRec:["学習の記録","My record"],nQuiz:["クイズ","Quiz"],nSign:["標識","Signs"],sgH:["道路標識図鑑","Road signs"],sgLead:["現実のヨーロッパの標識です。絵はこのアプリで描いたもので、実物とは細部が違います。","Real European road signs, redrawn for this app (details differ from the originals)."],gameH:["ゲームでは","In the game"],quizH:["確認クイズ","Quiz"],quizLead:["解説つき。中学・高校の社会科の単元とつながっています。","With explanations, linked to Japanese school social studies. Questions are in Japanese only for now."],memo:["追悼の場所です。紹介だけにしています。","A place of remembrance. Introduced only, with no quiz."],nSrc:["出典","Sources"],
+const T={logo1:["ヨーロッパ","Europe"],logo2:["高速道路","Road Atlas"],nMap:["地図","Map"],nPts:["景色ポイント","Landmarks"],nRec:["学習の記録","My record"],nQuiz:["クイズ","Quiz"],nSign:["標識","Signs"],nRoute:["名物ルート","Routes"],nDlc:["追加マップ","DLC"],dlH:["追加マップ（DLC）ガイド","Map DLC guide"],dlLead:["ゲームの地図は追加マップで広がってきました。それぞれの地域で、どんな地理・歴史のテーマに出会えるかをまとめています（購入をすすめるものではありません）。","What each map expansion covers and which geography and history themes you meet there. Not a buying guide."],onlyThis:["この地域だけ地図に表示","Show only this region"],nPass:["峠と標高","Passes"],rtH:["名物ルート（E道路）","Classic routes (E-roads)"],rtLead:["国をまたいで走る欧州自動車道（E道路）の主な路線です。地図の道路をクリックしても、同じ解説が出ます。","Major international E-roads. Click a road on the map for the same overview."],psH:["峠と標高","Mountain passes"],psLead:["主な地点の標高を結んだ、おおよその断面図です（縦方向を大きく強調しています）。","Approximate elevation profiles joining key points (vertical scale exaggerated)."],onMap:["地図で見る","Show on map"],ctys:["通る国（地図データから）","Countries (from map data)"],dlcs:["通るDLCの地域","DLC regions"],near:["近くを通る主な都市（地図データから自動）","Main cities nearby (automatic)"],via:["主な経由地","Main stops"],nat:["国内の道路番号","National road number"],rtip:["道路をクリックすると概要が出ます","Click a road for an overview"],sgH:["道路標識図鑑","Road signs"],sgLead:["現実のヨーロッパの標識です。絵はこのアプリで描いたもので、実物とは細部が違います。","Real European road signs, redrawn for this app (details differ from the originals)."],gameH:["ゲームでは","In the game"],quizH:["確認クイズ","Quiz"],quizLead:["解説つき。中学・高校の社会科の単元とつながっています。","With explanations, linked to Japanese school social studies. Questions are in Japanese only for now."],memo:["追悼の場所です。紹介だけにしています。","A place of remembrance. Introduced only, with no quiz."],nSrc:["出典","Sources"],
 proto:["試作版：道路の線はNatural Earthの概略データで、追加マップ（DLC）の色分けは国や地域単位のおおよそです。","Prototype: roads are simplified Natural Earth data; DLC colours are approximate, by country or region."],
 dlcH:["追加マップ（DLC）","Map DLC"],ptsShow:["景色ポイントを表示","Show landmarks"],cityH:["主な都市","Main cities"],search:["都市名でさがす","Search cities"],all:["全体","All"],osm:["くわしい道路地図","Detailed map"],white:["白地図にもどる","Back"],
 ptsH:["景色ポイント","Landmarks"],ptsLead:["ゲームで通る場所の、現実の地理と歴史。各ポイントに、中学・高校の社会科のどの単元とつながるかを書いています。","Real geography and history along the game's roads. Long texts are in Japanese only; use the English Wikipedia links."],
@@ -165,15 +187,17 @@ function applyLang(){document.documentElement.lang=L?'en':'ja';
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
   $('#l-ja').setAttribute('aria-pressed',!L);$('#l-en').setAttribute('aria-pressed',!!L);
-  buildLegend();buildList();drawLabels();renderCard();buildPoints();buildRec();buildSigns();quizTop();if(QS)showQ();}
+  buildLegend();buildList();drawLabels();renderCard();buildPoints();buildRec();buildSigns();buildRoutes();buildPasses();buildDlc();quizTop();if(QS)showQ();}
 $('#l-ja').onclick=()=>{L=0;try{localStorage.setItem('er_lang','ja')}catch(e){}applyLang()};
 $('#l-en').onclick=()=>{L=1;try{localStorage.setItem('er_lang','en')}catch(e){}applyLang()};
 // 地図
 const M=window.MAP,C=window.CITIES,P=window.POINTS;const svg=$('#svg');let vb=[...M.vb];
 const off=new Set();try{(JSON.parse(localStorage.getItem('er_off'))||[]).forEach(x=>off.add(x))}catch(e){}
+const rkey=r=>{if(r.e&&/^E\d+$/.test(r.e))return r.e;const l=r.e||r.n;return l?r.cc+':'+l:null;};
 function draw(){let h='';for(const l of M.land)h+=`<path class="ld${l.g?' g':''}" d="${l.d}"/>`;
   h+=`<g id="gfe">${M.ferries.map(d=>`<path class="fe" d="${d}"/>`).join('')}</g><g id="grd">`;
   for(const r of M.roads){const d=DC[r.dlc];h+=`<path class="rd" data-d="${r.dlc}" d="${r.d}" stroke="${d[3]}" stroke-width="${r.x==2?2:r.x==1?1.4:1}"${d[4]?' stroke-dasharray="3 2" opacity=".5"':''}/>`;}
+  h+='</g><g id="ghl"></g><g id="ghit">';for(const r of M.roads){const k=rkey(r);if(k)h+=`<path class="hit" data-r="${k}" d="${r.d}"/>`;}
   h+='</g><g id="gct">';for(const c of C)h+=`<circle class="ct${c.up?' up':''}" data-c="${c.id}" cx="${c.x}" cy="${c.y}" r="2.6" stroke-width=".8"/>`;
   h+='</g><g id="glb"></g><g id="gpt">';for(const p of P){const[x,y]=xy(p.lat,p.lon,p.id);h+=`<path class="pt${p.mem?' mem':''}" data-p="${p.id}" transform="translate(${x},${y})" d="M0,-4.5L1.3,-1.4L4.5,-1.4L1.9,0.6L2.8,3.8L0,1.9L-2.8,3.8L-1.9,0.6L-4.5,-1.4L-1.3,-1.4Z" stroke-width=".5"/>`;}
   svg.innerHTML=h+'</g>';setVB();applyOff();}
@@ -185,6 +209,7 @@ function drawLabels(){const z=M.vb[2]/vb[2];let h='';for(const c of C){if(z<1.8&
 function px(){const r=svg.getBoundingClientRect();return r.width?Math.max(vb[2]/r.width,vb[3]/r.height):1;}
 function setVB(){svg.setAttribute('viewBox',vb.join(' '));const k=px();
   svg.querySelectorAll('.ct').forEach(e=>{e.setAttribute('r',4*k);e.setAttribute('stroke-width',1.3*k)});
+  if(sel&&sel.ps)drawHL(0);
   svg.querySelectorAll('.pt').forEach(e=>{const m=e.getAttribute('transform').match(/translate\(([^)]+)\)/)[0];e.setAttribute('transform',m+` scale(${1.6*k})`)});drawLabels();}
 addEventListener('resize',()=>setVB());
 function zoom(f,cx,cy){const w=vb[2]*f,h=vb[3]*f;if(w>M.vb[2]*1.2||w<M.vb[2]/14)return;cx??=vb[0]+vb[2]/2;cy??=vb[1]+vb[3]/2;vb=[cx-(cx-vb[0])*f,cy-(cy-vb[1])*f,w,h];setVB();}
@@ -193,9 +218,9 @@ svg.addEventListener('wheel',e=>{e.preventDefault();const[x,y]=toSvg(e);zoom(e.d
 let drag=null;svg.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,v:[...vb],m:0};svg.setPointerCapture(e.pointerId)});
 svg.addEventListener('pointermove',e=>{if(!drag)return;const[, ,s]=toSvg(e);const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>4)drag.m=1;vb[0]=drag.v[0]-dx*s;vb[1]=drag.v[1]-dy*s;setVB()});
 svg.addEventListener('pointerup',e=>{const moved=drag&&drag.m;drag=null;if(moved)return;const el=document.elementFromPoint(e.clientX,e.clientY);
-  if(el&&el.dataset.c)select({c:el.dataset.c});else if(el&&el.dataset.p)select({p:el.dataset.p});});
+  if(el&&el.dataset.c)select({c:el.dataset.c});else if(el&&el.dataset.p)select({p:el.dataset.p});else if(el&&el.dataset.r)select({r:el.dataset.r});});
 $('#zin').onclick=()=>zoom(1/1.5);$('#zout').onclick=()=>zoom(1.5);$('#zall').onclick=()=>{vb=[...M.vb];setVB()};
-function applyOff(){svg.querySelectorAll('#grd path').forEach(p=>p.style.display=off.has(p.dataset.d)?'none':'');
+function applyOff(){svg.querySelectorAll('#grd path,#ghit path').forEach(p=>p.style.display=off.has(p.dataset.d)?'none':'');
   C.forEach(c=>{const e=svg.querySelector(`[data-c="${c.id}"]`);if(e)e.style.display=off.has(c.dlc)?'none':''});
   $('#gpt').style.display=$('#showPts').checked?'':'none';try{localStorage.setItem('er_off',JSON.stringify([...off]))}catch(e){}}
 $('#showPts').onchange=applyOff;
@@ -210,7 +235,15 @@ let sel=null;
 function select(s,fly){sel=s;svg.querySelectorAll('.ct.sel').forEach(e=>e.classList.remove('sel'));
   if(s.c){const c=C.find(x=>x.id===s.c);svg.querySelector(`[data-c="${s.c}"]`)?.classList.add('sel');if(fly){const w=M.vb[2]/4;vb=[c.x-w/2,c.y-w*M.vb[3]/M.vb[2]/2,w,w*M.vb[3]/M.vb[2]];setVB();}}
   if(s.p){REC.read[s.p]=1;saveRec();svg.querySelector(`[data-p="${s.p}"]`)?.classList.add('done');}
-  renderCard();if(leafOn)leafSel();}
+  drawHL(fly);renderCard();if(leafOn)leafSel();}
+// 選んだ道路・峠を地図で強調する
+function segPts(d){const n=d.match(/-?\d+(\.\d+)?/g).map(Number);const a=[];for(let i=0;i+1<n.length;i+=2)a.push([n[i],n[i+1]]);return a;}
+function drawHL(fly){let h='',pts=[];
+  if(sel&&sel.r){for(const r of M.roads)if(rkey(r)===sel.r){h+=`<path class="hl" d="${r.d}"/>`;pts.push(...segPts(r.d));}h+=M.roads.filter(r=>rkey(r)===sel.r).map(r=>`<path class="hl2" d="${r.d}" stroke-dasharray="0"/>`).join('');}
+  if(sel&&sel.ps){const a=window.SXY[sel.ps]||[];pts=a;h+=`<polyline class="psl" points="${a.map(p=>p.join(',')).join(' ')}"/>`+a.map(p=>`<circle class="psd" cx="${p[0]}" cy="${p[1]}" r="${3*px()}" stroke-width="${1.2*px()}"/>`).join('');}
+  $('#ghl').innerHTML=h;
+  if(fly&&pts.length){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    let w=Math.max(x1-x0,30)*1.3,hh=Math.max(y1-y0,30)*1.3;const ar=M.vb[3]/M.vb[2];if(hh/w>ar)w=hh/ar;else hh=w*ar;vb=[(x0+x1)/2-w/2,(y0+y1)/2-hh/2,w,hh];setVB();}}
 function cityCard(c){const d=DC[c.dlc];
   return `<div class="sub">${flag(c.cc)} ${esc((CN[c.cc]||[c.cc,c.cc])[L])}</div><h2>${esc(L?c.en:c.ja)}</h2>
   <p>${t('gname')}：<b>${esc(c.g)}</b>${L?'':'<br>英語名：'+esc(c.en)}</p>
@@ -268,8 +301,55 @@ function showQ(){const s=QS;if(s.i>=s.list.length){$('#qbox').innerHTML=`<div cl
     ${q.sg?`<div class="links"><a href="#signs" onclick="sgcat='all'">${L?'See the sign guide':'標識図鑑で見る'}</a></div>`:''}${pt?`<div class="links"><a href="#map" onclick="setTimeout(()=>select({p:'${pt.id}'},1),50)">★ ${esc(L?pt.en:pt.ja)}${L?' on the map':'を地図で見る'}</a>${ext(gmap(pt.lat,pt.lon),t('gmap'))}</div>`:''}
     <button class="big" id="qnext">${s.i+1<s.list.length?(L?'Next':'次の問題'):(L?'See score':'結果を見る')}</button>`;
     $('#qnext').onclick=()=>{s.i++;showQ();};});}
-function renderCard(){const el=$('#card');if(!sel){el.innerHTML=`<p class="muted">${t('pick')}</p>`;return;}
-  el.innerHTML=sel.c?cityCard(C.find(x=>x.id===sel.c)):pointCard(P.find(x=>x.id===sel.p));}
+function renderCard(){const el=$('#card');if(!sel){el.innerHTML=`<p class="muted">${t('pick')}</p><p class="small muted">${t('rtip')}</p>`;return;}
+  el.innerHTML=sel.c?cityCard(C.find(x=>x.id===sel.c)):sel.p?pointCard(P.find(x=>x.id===sel.p)):sel.r?roadCard(sel.r):passCard(PS.find(x=>x.id===sel.ps),1);}
+const ER=window.EROUTES||[],PS=window.PASSES||[];
+function roadInfo(key){const segs=M.roads.filter(r=>rkey(r)===key);const cc=[...new Set(segs.map(r=>r.cc))];const dl=[...new Set(segs.map(r=>r.dlc))];
+  const pts=segs.flatMap(r=>segPts(r.d));const near=C.filter(c=>!c.up&&pts.some(p=>Math.hypot(p[0]-c.x,p[1]-c.y)<5));return{segs,cc,dl,near};}
+function goMap(o){location.hash='#map';window.scrollTo(0,0);setTimeout(()=>select(o,1),60);}
+function roadCard(key){const inf=roadInfo(key);const isE=/^E\d+$/.test(key);const er=ER.find(x=>x.id===key);
+  const dls=inf.dl.map(d=>`<span class="tag" style="border-color:${DC[d][3]};color:${DC[d][3]}">${esc(DC[d][1+L])}</span>`).join('');
+  let h=`<div class="sub">${isE?(L?'European route':'欧州自動車道（E道路）'):t('nat')}</div><h2>${esc(isE?key:key.split(':')[1])}${er?' '+esc(L?er.en:er.ja):''}</h2>`;
+  if(er)h+=`<p class="rtfrom">${esc(er.from)} → ${esc(er.to)}</p>${L?`<p>${esc(er.te)}</p>`:`<p>${esc(er.tx)}</p>`}<h3 class="small">${t('via')}</h3><p class="small">${er.via.map(esc).join(' → ')}</p>`;
+  else if(!isE)h+=`<p class="small">${L?`A national road number in ${esc((CN[inf.cc[0]]||['',''])[1])}.`:`${esc((CN[inf.cc[0]]||['',''])[0])}の国内の道路番号です。国をまたぐ道路には、国内の番号とは別にE番号がつきます。`}</p>`;
+  h+=`<h3 class="small">${t('ctys')}</h3><p>${inf.cc.map(c=>`${flag(c)} ${esc((CN[c]||[c,c])[L])}`).join('　')}</p><h3 class="small">${t('dlcs')}</h3><p>${dls}</p>`;
+  if(inf.near.length)h+=`<h3 class="small">${t('near')}</h3><p class="small">${inf.near.map(c=>`<a href="#map" onclick="select({c:'${c.id}'});return false">${esc(L?c.g:c.ja)}</a>`).join('、')}</p>`;
+  if(er){const ps=(er.p||[]).map(id=>P.find(x=>x.id===id)).filter(Boolean);const pp=(er.ps||[]).map(id=>PS.find(x=>x.id===id)).filter(Boolean);
+    if(ps.length||pp.length)h+=`<div class="links">${ps.map(p=>`<a href="#map" onclick="select({p:'${p.id}'});return false">★ ${esc(L?p.en:p.ja)}</a>`).join('')}${pp.map(p=>`<a href="#passes" onclick="setTimeout(()=>document.getElementById('ps-${p.id}').scrollIntoView(),80)">⛰ ${esc(L?p.en:p.ja)}</a>`).join('')}</div>`;}
+  if(isE)h+=`<div class="links">${ext('https://en.wikipedia.org/wiki/European_route_'+key,t('wen'))}${ext('https://ja.wikipedia.org/w/index.php?search='+encodeURIComponent('欧州自動車道 '+key),t('wja'))}</div>`;
+  h+=`<p class="small muted">${L?'Road lines are simplified Natural Earth data; some sections may be missing.':'道路の線はNatural Earthの概略データで、抜けている区間もあります。'}</p>`;return h;}
+const DG=window.DLCS||[];
+function buildDlc(){$('#dlgrid').innerHTML=DG.map(d=>{const c=DC[d.id];const ps=(d.p||[]).map(id=>P.find(x=>x.id===id)).filter(Boolean),pp=(d.ps||[]).map(id=>PS.find(x=>x.id===id)).filter(Boolean);
+  return `<div class="pcard" style="border-top:5px solid ${c[3]}"><h3>${esc(c[1+L])}</h3><p class="small muted">${d.year?(L?`Released ${d.year}`:`${d.year}年`):(L?'Announced':'発売前（予定）')}${d.n?(L?` · ${d.n} cities`:`・都市 ${d.n}`):''}</p>
+  <p class="small">${esc(L?d.en:d.area)}</p>${L?'':`<ul class="small">${d.th.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}
+  <div class="links">${ps.map(p=>`<a href="#map" onclick="setTimeout(()=>select({p:'${p.id}'},1),60)">★ ${esc(L?p.en:p.ja)}</a>`).join('')}${pp.map(p=>`<a href="#passes" onclick="setTimeout(()=>document.getElementById('ps-${p.id}').scrollIntoView(),80)">⛰ ${esc(L?p.en:p.ja)}</a>`).join('')}${(d.r||[]).map(r=>`<a href="#map" onclick="goMap({r:'${r}'});return false">${r}</a>`).join('')}</div>
+  <button class="big sub" onclick="onlyDlc('${d.id}')">${t('onlyThis')}</button></div>`}).join('');}
+function onlyDlc(id){off.clear();DLC.forEach(d=>{if(d[0]!==id)off.add(d[0])});buildLegend();applyOff();location.hash='#map';window.scrollTo(0,0);
+  const pts=M.roads.filter(r=>r.dlc===id).flatMap(r=>segPts(r.d));if(pts.length){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let w=(Math.max(...xs)-Math.min(...xs))*1.2,hh=(Math.max(...ys)-Math.min(...ys))*1.2;const ar=M.vb[3]/M.vb[2];if(hh/w>ar)w=hh/ar;else hh=w*ar;vb=[(Math.max(...xs)+Math.min(...xs))/2-w/2,(Math.max(...ys)+Math.min(...ys))/2-hh/2,w,hh];}else vb=[...M.vb];setVB();}
+function buildRoutes(){$('#rtgrid').innerHTML=ER.map(er=>{const inf=roadInfo(er.id);return `<div class="pcard"><div class="sub small muted">${inf.cc.map(flag).join(' ')}</div><h3>${esc(er.id)} ${esc(L?er.en:er.ja)}</h3><p class="rtfrom">${esc(er.from)} → ${esc(er.to)}</p>
+  <p class="small">${esc(L?er.te:er.tx)}</p><p class="small muted">${er.via.map(esc).join(' → ')}</p><button class="big" onclick="goMap({r:'${er.id}'})">${t('onMap')}</button></div>`}).join('');}
+// 峠の断面図
+function profile(ps){const W=640,H=270,ml=44,mr=70,mt=80,mb=26;const pt=ps.pt;const kmax=pt[pt.length-1][2];const emax=Math.max(...pt.map(a=>a[3]));const top=Math.ceil(emax*1.15/500)*500;
+  const X=k=>ml+(W-ml-mr)*k/kmax,Y=e=>mt+(H-mt-mb)*(1-e/top);
+  let g='';for(let e=0;e<=top;e+=500)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(e)}" y2="${Y(e)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(e)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${e}m</text>`;
+  const line=pt.map(a=>`${X(a[2]).toFixed(1)},${Y(a[3]).toFixed(1)}`).join(' ');
+  g+=`<polygon points="${X(0)},${Y(0)} ${line} ${X(kmax)},${Y(0)}" fill="#e9dfcf" opacity=".8"/><polyline points="${line}" fill="none" stroke="#c8372d" stroke-width="2.5" stroke-linejoin="round"/>`;
+  // 地点名は斜めに書いて、重ならないようにする
+  pt.forEach((a,i)=>{const x=X(a[2]),y=Y(a[3]);const lab=esc(L?a[1]:a[0])+(a[6]?` ${a[3]}m`:'');
+    g+=`<circle cx="${x}" cy="${y}" r="${a[6]?5:3.5}" fill="${a[6]?'#1f2226':'#fff'}" stroke="#1f2226" stroke-width="1.5"/>`;
+    g+=`<text transform="translate(${x+3} ${y-9}) rotate(-38)" font-size="11" fill="var(--ink2)" ${a[6]?'font-weight="700"':''} style="paint-order:stroke;stroke:var(--card);stroke-width:3px">${lab}</text>`;});
+  g+=`<text x="${W-mr}" y="${H-4}" text-anchor="end" font-size="11" fill="var(--muted)">${kmax}km</text><text x="${ml}" y="${H-6}" font-size="11" fill="var(--muted)">0km</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(ps.ja)}の断面図">${g}</svg>`;}
+function passStats(ps){const pt=ps.pt;let up=0,steep=0;for(let i=1;i<pt.length;i++){const d=pt[i][3]-pt[i-1][3];if(d>0)up+=d;const gr=Math.abs(d)/Math.max(1,(pt[i][2]-pt[i-1][2])*1000)*100;if(gr>steep)steep=gr;}
+  const mx=pt.reduce((a,b)=>b[3]>a[3]?b:a);return{up,steep,mx};}
+function passCard(ps,small){if(!ps)return'';const st=passStats(ps);const pv=ps.p&&P.find(x=>x.id===ps.p);
+  return `<div class="sub">${esc(ps.road)}・<span style="color:${DC[ps.dlc][3]}">${esc(DC[ps.dlc][1+L])}</span>${ps.game==='vp'?` ・${t('gvp')}`:` ・${L?'In-game route to verify':'ゲームで通れるかは要確認'}`}</div><h2>⛰ ${esc(L?ps.en:ps.ja)}</h2>
+  ${profile(ps)}
+  <div class="stats"><span>${L?'Highest':'最高地点'} <b>${st.mx[3]}m</b>（${esc(L?st.mx[1]:st.mx[0])}）</span><span>${L?'Total climb':'登りの合計'} <b>${st.up}m</b></span><span>${L?'Steepest average between points':'地点間の平均勾配（最大）'} <b>${st.steep.toFixed(1)}%</b></span></div>
+  ${L?'':`<p>${esc(ps.tx)}</p>`}
+  <div class="links">${small?'':`<button class="big" onclick="goMap({ps:'${ps.id}'})">${t('onMap')}</button>`}${ext(gmap(st.mx[4],st.mx[5]),t('gmap'))}${ext(gsv(st.mx[4],st.mx[5]),t('sv'))}${pv?`<a href="#map" onclick="setTimeout(()=>select({p:'${pv.id}'}),60)">★ ${esc(L?pv.en:pv.ja)}</a>`:''}${ps.e?`<a href="#map" onclick="setTimeout(()=>select({r:'${ps.e}'},1),60)">${esc(ps.e)}</a>`:''}</div>
+  <p class="small muted">${L?'Elevations and distances are approximate.':'標高と距離はおおよその値です。勾配は地点の間の平均で、実際にはもっと急な区間があります。'}</p>`;}
+function buildPasses(){$('#psgrid').innerHTML=PS.map(ps=>`<div class="pscard" id="ps-${ps.id}">${passCard(ps)}</div>`).join('');}
 function buildPoints(){const used=['all',...Object.keys(PCAT).filter(k=>P.some(p=>p.cat.includes(k)))];
   $('#pchips').innerHTML=used.map(k=>`<button aria-pressed="${pcat===k}" data-k="${k}">${k==='all'?(L?'All':'すべて'):PCAT[k][L]}</button>`).join('');
   $('#pchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{pcat=b.dataset.k;buildPoints()});
@@ -291,7 +371,7 @@ $('#osm').onclick=()=>{leafOn=!leafOn;$('#leaf').style.display=leafOn?'block':'n
     C.forEach(c=>window.L.circleMarker([c.lat,c.lon],{radius:5,color:'#1f2226',weight:1.5,fillColor:'#fffdf9',fillOpacity:1}).bindTooltip(c.g).on('click',()=>select({c:c.id})).addTo(lm));
     P.forEach(p=>window.L.circleMarker([p.lat,p.lon],{radius:6,color:'#1f2226',weight:1,fillColor:'#f0b429',fillOpacity:1}).bindTooltip('★ '+p.ja).on('click',()=>select({p:p.id})).addTo(lm));}
     lm.invalidateSize();leafSel();});};
-function leafSel(){if(!lm||!sel)return;const o=sel.c?C.find(x=>x.id===sel.c):P.find(x=>x.id===sel.p);lm.setView([o.lat,o.lon],sel.c?11:12);}
+function leafSel(){if(!lm||!sel||sel.r||sel.ps)return;const o=sel.c?C.find(x=>x.id===sel.c):P.find(x=>x.id===sel.p);lm.setView([o.lat,o.lon],sel.c?11:12);}
 // 画面の切り替え
 function route(){const h=(location.hash||'#map').slice(1);document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+h));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));if(!document.querySelector('.view.on'))$('#v-map').classList.add('on');}

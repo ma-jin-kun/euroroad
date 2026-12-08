@@ -85,6 +85,10 @@ const cities = src.map(a=>{const [g,ja,en,cc,dlc,lat,lon,port,up]=a; const [x,y]
 const vm = await import('vm'); const ctx={window:{}}; vm.runInNewContext(fs.readFileSync(root+'data/points.js','utf8'),ctx);
 const pxy={}; for(const q of ctx.window.POINTS){const [x,y]=proj([q.lon,q.lat]); pxy[q.id]=[r1(x),r1(y)];}
 fs.writeFileSync(root+'data/points_xy.js','window.PXY='+JSON.stringify(pxy));
+// 峠の断面図の地点の座標
+const ctx2={window:{}}; vm.runInNewContext(fs.readFileSync(root+'data/passes.js','utf8'),ctx2);
+const sxy={}; for(const q of ctx2.window.PASSES){ sxy[q.id]=q.pt.map(a=>{const [x,y]=proj([a[5],a[4]]); return [r1(x),r1(y)];}); }
+fs.writeFileSync(root+'data/passes_xy.js','window.SXY='+JSON.stringify(sxy));
 fs.writeFileSync(root+'data/map.js', 'window.MAP='+JSON.stringify({vb, land, roads, ferries}));
 fs.writeFileSync(root+'data/cities.js', 'window.CITIES='+JSON.stringify(cities));
 const cnt={}; roads.forEach(r=>cnt[r.dlc]=(cnt[r.dlc]||0)+1);
