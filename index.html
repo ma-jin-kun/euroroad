@@ -197,7 +197,7 @@ const rkey=r=>{if(r.e&&/^E\d+$/.test(r.e))return r.e;const l=r.e||r.n;return l?r
 function draw(){let h='';for(const l of M.land)h+=`<path class="ld${l.g?' g':''}" d="${l.d}"/>`;
   h+=`<g id="gfe">${M.ferries.map(d=>`<path class="fe" d="${d}"/>`).join('')}</g><g id="grd">`;
   for(const r of M.roads){const d=DC[r.dlc];h+=`<path class="rd" data-d="${r.dlc}" d="${r.d}" stroke="${d[3]}" stroke-width="${r.x==2?2:r.x==1?1.4:1}"${d[4]?' stroke-dasharray="3 2" opacity=".5"':''}/>`;}
-  h+='</g><g id="ghl"></g><g id="ghit">';for(const r of M.roads){const k=rkey(r);if(k)h+=`<path class="hit" data-r="${k}" d="${r.d}"/>`;}
+  h+='</g><g id="ghl"></g><g id="ghit">';for(const r of M.roads){const k=rkey(r);if(k)h+=`<path class="hit" data-r="${k}" data-d="${r.dlc}" d="${r.d}"/>`;}
   h+='</g><g id="gct">';for(const c of C)h+=`<circle class="ct${c.up?' up':''}" data-c="${c.id}" cx="${c.x}" cy="${c.y}" r="2.6" stroke-width=".8"/>`;
   h+='</g><g id="glb"></g><g id="gpt">';for(const p of P){const[x,y]=xy(p.lat,p.lon,p.id);h+=`<path class="pt${p.mem?' mem':''}" data-p="${p.id}" transform="translate(${x},${y})" d="M0,-4.5L1.3,-1.4L4.5,-1.4L1.9,0.6L2.8,3.8L0,1.9L-2.8,3.8L-1.9,0.6L-4.5,-1.4L-1.3,-1.4Z" stroke-width=".5"/>`;}
   svg.innerHTML=h+'</g>';setVB();applyOff();}
