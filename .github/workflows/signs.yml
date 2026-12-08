@@ -1,0 +1,36 @@
+name: 標識の画像を取り込む
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data/sign_sources.json
+      - tools/fetch_signs.py
+      - .github/workflows/signs.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signs
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Wikimedia Commons から標識の画像を取り込む
+        run: python3 tools/fetch_signs.py
+      - name: 取り込んだ画像をリポジトリに入れる
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add signs
+          if git diff --cached --quiet; then
+            echo "変わった画像はありません"
+          else
+            git commit -m "標識の画像を Wikimedia Commons から取り込む"
+            git push
+          fi
