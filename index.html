@@ -67,13 +67,18 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}.view{display:none}.v
 .big.sub{background:var(--card);color:var(--ink)}
 .mem{border-left:4px solid #6b6f76;padding:6px 10px;background:var(--line2);border-radius:0 8px 8px 0;font-size:14px}
 #svg .pt.mem{fill:#6b6f76}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.sgc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:start}
+.sgc svg{width:96px;height:auto;display:block}.sgc h3{margin:0 0 4px;font-size:17px}.sgc p{margin:4px 0;font-size:14px}
+.gm{background:var(--line2);border-radius:8px;padding:4px 8px;font-size:13px}
+.qsign svg{width:110px;height:auto;display:block;margin:4px 0 8px}
 footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
 <header id="hd">
   <a class="logo" href="#map"><b data-t="logo1">ヨーロッパ</b> <span data-t="logo2">高速道路</span></a>
-  <nav id="nav"><a href="#map" data-t="nMap">地図</a><a href="#points" data-t="nPts">景色ポイント</a><a href="#quiz" data-t="nQuiz">クイズ</a><a href="#record" data-t="nRec">学習の記録</a><a href="#sources" data-t="nSrc">出典</a></nav>
+  <nav id="nav"><a href="#map" data-t="nMap">地図</a><a href="#points" data-t="nPts">景色ポイント</a><a href="#signs" data-t="nSign">標識</a><a href="#quiz" data-t="nQuiz">クイズ</a><a href="#record" data-t="nRec">学習の記録</a><a href="#sources" data-t="nSrc">出典</a></nav>
   <div class="sw" role="group" aria-label="Language"><button id="l-ja" aria-pressed="true">日本語</button><button id="l-en" aria-pressed="false">English</button></div>
 </header>
 <main>
@@ -101,6 +106,11 @@ footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--mu
   <p data-t="ptsLead">ゲームで通る場所の、現実の地理と歴史。各ポイントに、中学・高校の社会科のどの単元とつながるかを書いています。</p>
   <div class="chips" id="pchips"></div><div class="grid" id="pgrid"></div>
 </section>
+<section class="view" id="v-signs">
+  <h1 data-t="sgH">道路標識図鑑</h1>
+  <p class="small muted" data-t="sgLead">現実のヨーロッパの標識です。絵はこのアプリで描いたもので、実物とは細部が違います。</p>
+  <div class="chips" id="sgchips"></div><div class="sgrid" id="sggrid"></div>
+</section>
 <section class="view" id="v-quiz">
   <h1 data-t="quizH">確認クイズ</h1>
   <p class="small muted" data-t="quizLead">解説つき。中学・高校の社会科の単元とつながっています。</p>
@@ -123,10 +133,10 @@ footer{max-width:1500px;margin:0 auto;padding:16px;font-size:13px;color:var(--mu
 </section>
 </main>
 <footer data-t="foot">非公式のファン制作です。SCS Software および Euro Truck Simulator 2 とは関係ありません。ゲームの画像やロゴは使っていません。</footer>
-<script src="data/map.js"></script><script src="data/cities.js"></script><script src="data/points.js"></script><script src="data/points_xy.js"></script><script src="data/quiz.js"></script>
+<script src="data/map.js"></script><script src="data/cities.js"></script><script src="data/points.js"></script><script src="data/points_xy.js"></script><script src="data/signs.js"></script><script src="data/quiz.js"></script>
 <script>
 const $=s=>document.querySelector(s);
-const T={logo1:["ヨーロッパ","Europe"],logo2:["高速道路","Road Atlas"],nMap:["地図","Map"],nPts:["景色ポイント","Landmarks"],nRec:["学習の記録","My record"],nQuiz:["クイズ","Quiz"],quizH:["確認クイズ","Quiz"],quizLead:["解説つき。中学・高校の社会科の単元とつながっています。","With explanations, linked to Japanese school social studies. Questions are in Japanese only for now."],memo:["追悼の場所です。紹介だけにしています。","A place of remembrance. Introduced only, with no quiz."],nSrc:["出典","Sources"],
+const T={logo1:["ヨーロッパ","Europe"],logo2:["高速道路","Road Atlas"],nMap:["地図","Map"],nPts:["景色ポイント","Landmarks"],nRec:["学習の記録","My record"],nQuiz:["クイズ","Quiz"],nSign:["標識","Signs"],sgH:["道路標識図鑑","Road signs"],sgLead:["現実のヨーロッパの標識です。絵はこのアプリで描いたもので、実物とは細部が違います。","Real European road signs, redrawn for this app (details differ from the originals)."],gameH:["ゲームでは","In the game"],quizH:["確認クイズ","Quiz"],quizLead:["解説つき。中学・高校の社会科の単元とつながっています。","With explanations, linked to Japanese school social studies. Questions are in Japanese only for now."],memo:["追悼の場所です。紹介だけにしています。","A place of remembrance. Introduced only, with no quiz."],nSrc:["出典","Sources"],
 proto:["試作版：道路の線はNatural Earthの概略データで、追加マップ（DLC）の色分けは国や地域単位のおおよそです。","Prototype: roads are simplified Natural Earth data; DLC colours are approximate, by country or region."],
 dlcH:["追加マップ（DLC）","Map DLC"],ptsShow:["景色ポイントを表示","Show landmarks"],cityH:["主な都市","Main cities"],search:["都市名でさがす","Search cities"],all:["全体","All"],osm:["くわしい道路地図","Detailed map"],white:["白地図にもどる","Back"],
 ptsH:["景色ポイント","Landmarks"],ptsLead:["ゲームで通る場所の、現実の地理と歴史。各ポイントに、中学・高校の社会科のどの単元とつながるかを書いています。","Real geography and history along the game's roads. Long texts are in Japanese only; use the English Wikipedia links."],
@@ -155,7 +165,7 @@ function applyLang(){document.documentElement.lang=L?'en':'ja';
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
   document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
   $('#l-ja').setAttribute('aria-pressed',!L);$('#l-en').setAttribute('aria-pressed',!!L);
-  buildLegend();buildList();drawLabels();renderCard();buildPoints();buildRec();quizTop();if(QS)showQ();}
+  buildLegend();buildList();drawLabels();renderCard();buildPoints();buildRec();buildSigns();quizTop();if(QS)showQ();}
 $('#l-ja').onclick=()=>{L=0;try{localStorage.setItem('er_lang','ja')}catch(e){}applyLang()};
 $('#l-en').onclick=()=>{L=1;try{localStorage.setItem('er_lang','en')}catch(e){}applyLang()};
 // 地図
@@ -214,36 +224,48 @@ function pointCard(p){const g={vp:'gvp',ach:'gach',road:'groad',city:'gcity'}[p.
   <div class="links">${ext(gmap(p.lat,p.lon),t('gmap'))}${ext(gsv(p.lat,p.lon),t('sv'))}${p.wj?ext(wiki('ja',p.wj),t('wja')):''}${ext(wiki('en',p.we),t('wen'))}</div>
   ${p.mem?`<p class="mem">${t('memo')}</p>`:qLinks(p)}`;}
 const PCAT={geo:['地形・地質','Landforms'],veg:['植生・農業','Vegetation & farming'],wx:['気象','Weather'],his:['歴史','History'],ind:['産業・交通','Industry & transport'],sport:['スポーツ','Sport'],bor:['国境','Borders'],sci:['科学','Science'],mem:['追悼','Remembrance']};let pcat='all';
+const SG=window.SIGNS||[];const SGC={warn:['警告','Warning'],reg:['規制','Regulatory'],man:['指示','Mandatory'],guide:['案内','Information'],cmp:['国ごとの比較','Compared']};let sgcat='all';
+function buildSigns(){const ks=['all',...Object.keys(SGC)];
+  $('#sgchips').innerHTML=ks.map(k=>`<button aria-pressed="${sgcat===k}" data-k="${k}">${k==='all'?(L?'All':'すべて'):SGC[k][L]}</button>`).join('');
+  $('#sgchips').querySelectorAll('button').forEach(b=>b.onclick=()=>{sgcat=b.dataset.k;buildSigns()});
+  $('#sggrid').innerHTML=SG.filter(g=>sgcat==='all'||g.cat===sgcat).map(g=>{const qs=QZ.filter(q=>q.sg===g.id);
+    return `<div class="sgc" id="sg-${g.id}">${g.svg}<div><div class="small muted">${SGC[g.cat][L]}</div><h3>${esc(L?g.en:g.ja)}</h3>
+    <p>${esc(L?g.te:g.tx)}</p>${g.game&&!L?`<p class="gm"><b>${t('gameH')}：</b>${esc(g.game)}</p>`:''}
+    <div>${(g.cc||[]).map(c=>flag(c)).join(' ')}</div>
+    ${qs.length?`<button class="big sub" onclick="startQuiz({ids:${esc(JSON.stringify(qs.map(q=>q.id)))}})">${L?'Quiz':'クイズに挑戦'}</button>`:''}</div></div>`}).join('');}
 const QZ=window.QUIZ||[];const QC={geo:["地理","Geography"],his:["歴史","History"],nat:["地質・自然","Nature"],road:["交通ルール・標識","Rules & signs"],sport:["スポーツ","Sport"]};
-function qLinks(p){const qs=QZ.filter(q=>q.p===p.id);if(!qs.length)return'';return `<h3 class="small">${t('quiz')}</h3>`+qs.map(q=>`<button class="big sub" onclick="startQuiz({ids:['${q.id}']})">${esc(q.q)}${REC.quiz[q.id]===1?' ✓':''}</button>`).join('');}
+// 同じ場所・同じ標識の問題が続かないように並べる（前の解説が次のヒントにならないように）
+function spread(list){const a=shuf(list);const key=q=>q.p||q.sg||q.id;for(let i=1;i<a.length;i++){if(key(a[i])===key(a[i-1])){const j=a.findIndex((x,k)=>k>i&&key(x)!==key(a[i-1])&&(k+1>=a.length||key(a[k+1])!==key(a[i])));if(j>0)[a[i],a[j]]=[a[j],a[i]];}}return a;}
+function qLinks(p){const qs=QZ.filter(q=>q.p===p.id);if(!qs.length)return'';const ok=qs.filter(q=>REC.quiz[q.id]===1).length;
+  return `<p><button class="big sub" onclick="startQuiz({ids:${esc(JSON.stringify(qs.map(q=>q.id)))}})">${L?`Quiz (${qs.length})`:`この場所のクイズ（${qs.length}問）`}${ok?` ✓${ok}`:''}</button></p>`;}
 // クイズ：選択肢の並べ替え（問題ごとに毎回変える）
 function shuf(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 let QS=null;let qcat='all',qlv=0;
 function quizTop(){const cats=['all',...Object.keys(QC)];const n=k=>QZ.filter(q=>(k==='all'||q.cat===k)&&(!qlv||q.lv===qlv)).length;
   $('#qtop').innerHTML=`<div class="chips">${cats.map(k=>`<button aria-pressed="${qcat===k}" data-k="${k}">${k==='all'?(L?'All':'すべて'):QC[k][L]}（${n(k)}）</button>`).join('')}</div>
   <div class="chips">${[[0,'すべて','All'],[1,'基礎（中学）','Basic'],[2,'発展（高校）','Advanced']].map(([v,j,e])=>`<button aria-pressed="${qlv===v}" data-l="${v}">${L?e:j}</button>`).join('')}</div>
-  <p><button class="big" id="q10">${L?'Try 10 questions':'10問に挑戦'}</button><button class="big sub" id="qall">${L?'All in order':'全問を順に'}</button><button class="big sub" id="qmiss">${L?'Review mistakes':'まちがえた問題'}</button></p>
+  <p><button class="big" id="q10">${L?'Try 10 questions':'10問に挑戦'}</button><button class="big sub" id="qall">${L?'All (random order)':'全問（順番はランダム）'}</button><button class="big sub" id="qmiss">${L?'Review mistakes':'まちがえた問題'}</button></p>
   <p class="small muted">${L?`${QZ.length} questions so far (goal: 100).`:`いまは${QZ.length}問です（目標100問）。`}</p>`;
   $('#qtop').querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{qcat=b.dataset.k;quizTop()});
   $('#qtop').querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{qlv=+b.dataset.l;quizTop()});
   const pool=()=>QZ.filter(q=>(qcat==='all'||q.cat===qcat)&&(!qlv||q.lv===qlv));
-  $('#q10').onclick=()=>startQuiz({list:shuf(pool()).slice(0,10)});
-  $('#qall').onclick=()=>startQuiz({list:pool()});
-  $('#qmiss').onclick=()=>{const m=QZ.filter(q=>REC.quiz[q.id]===0);if(!m.length){$('#qbox').innerHTML=`<p class="muted">${L?'No mistakes recorded.':'まちがえた問題はありません。'}</p>`;return;}startQuiz({list:m});};
+  $('#q10').onclick=()=>startQuiz({list:spread(pool()).slice(0,10)});
+  $('#qall').onclick=()=>startQuiz({list:spread(pool())});
+  $('#qmiss').onclick=()=>{const m=QZ.filter(q=>REC.quiz[q.id]===0);if(!m.length){$('#qbox').innerHTML=`<p class="muted">${L?'No mistakes recorded.':'まちがえた問題はありません。'}</p>`;return;}startQuiz({list:spread(m)});};
   if(!QS)$('#qbox').innerHTML='';}
-function startQuiz(o){const list=o.list||QZ.filter(q=>o.ids.includes(q.id));QS={list,i:0,ok:0,miss:[]};if(location.hash!=='#quiz')location.hash='#quiz';showQ();}
+function startQuiz(o){const list=o.list||QZ.filter(q=>o.ids.includes(q.id));QS={list,i:0,ok:0,miss:[]};if(location.hash!=='#quiz')location.hash='#quiz';showQ();setTimeout(()=>$('#qbox').scrollIntoView({block:'start',behavior:'smooth'}),60);}
 function showQ(){const s=QS;if(s.i>=s.list.length){$('#qbox').innerHTML=`<div class="qcard"><h2>${L?`Score: ${s.ok} / ${s.list.length}`:`${s.list.length}問中 ${s.ok}問 正解`}</h2>
   ${s.miss.length?`<p>${L?'Review:':'復習しよう：'}</p><ul>${s.miss.map(q=>`<li>${esc(q.q)}<br><span class="small muted">→ ${esc(q.a[0])}</span></li>`).join('')}</ul>`:`<p>${L?'Perfect!':'全問正解です。'}</p>`}
   <button class="big sub" onclick="QS=null;quizTop()">${L?'Back':'もどる'}</button></div>`;buildRec();return;}
   const q=s.list[s.i];const ch=shuf(q.a.map((x,i)=>[x,i]));
-  $('#qbox').innerHTML=`<div class="qcard"><div class="qn">${s.i+1} / ${s.list.length}・${QC[q.cat][L]}・${q.lv===2?(L?'Advanced':'発展（高校）'):(L?'Basic':'基礎（中学）')}</div><h2>${esc(q.q)}</h2>
+  $('#qbox').innerHTML=`<div class="qcard"><div class="qn">${s.i+1} / ${s.list.length}・${QC[q.cat][L]}・${q.lv===2?(L?'Advanced':'発展（高校）'):(L?'Basic':'基礎（中学）')}</div>${q.sg&&q.img?`<div class="qsign">${(SG.find(g=>g.id===q.sg)||{}).svg||''}</div>`:''}<h2>${esc(q.q)}</h2>
   <div class="quiz">${ch.map(([x,i])=>`<button data-i="${i}">${esc(x)}</button>`).join('')}</div><div id="qres"></div></div>`;
   $('#qbox').querySelectorAll('.quiz button').forEach(b=>b.onclick=()=>{if($('#qres').innerHTML)return;const ok=b.dataset.i==='0';
     $('#qbox').querySelectorAll('.quiz button').forEach(x=>{if(x.dataset.i==='0')x.classList.add('ok')});if(!ok){b.classList.add('ng');s.miss.push(q);}else s.ok++;
     REC.quiz[q.id]=ok?1:0;saveRec();const pt=q.p&&P.find(x=>x.id===q.p);
     $('#qres').innerHTML=`<div class="qex${ok?'':' ng'}"><b>${ok?(L?'Correct!':'正解！'):(L?'Not quite.':'おしい！')}</b> ${L?'Answer: ':'答え：'}${esc(q.a[0])}<br>${esc(q.ex)}</div>
     <div>${(q.cur||[]).map(c=>`<span class="tag cur">${esc(c)}</span>`).join('')}</div>
-    ${pt?`<div class="links"><a href="#map" onclick="setTimeout(()=>select({p:'${pt.id}'},1),50)">★ ${esc(L?pt.en:pt.ja)}${L?' on the map':'を地図で見る'}</a>${ext(gmap(pt.lat,pt.lon),t('gmap'))}</div>`:''}
+    ${q.sg?`<div class="links"><a href="#signs" onclick="sgcat='all'">${L?'See the sign guide':'標識図鑑で見る'}</a></div>`:''}${pt?`<div class="links"><a href="#map" onclick="setTimeout(()=>select({p:'${pt.id}'},1),50)">★ ${esc(L?pt.en:pt.ja)}${L?' on the map':'を地図で見る'}</a>${ext(gmap(pt.lat,pt.lon),t('gmap'))}</div>`:''}
     <button class="big" id="qnext">${s.i+1<s.list.length?(L?'Next':'次の問題'):(L?'See score':'結果を見る')}</button>`;
     $('#qnext').onclick=()=>{s.i++;showQ();};});}
 function renderCard(){const el=$('#card');if(!sel){el.innerHTML=`<p class="muted">${t('pick')}</p>`;return;}
