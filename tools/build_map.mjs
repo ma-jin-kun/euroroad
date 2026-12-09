@@ -89,6 +89,10 @@ fs.writeFileSync(root+'data/points_xy.js','window.PXY='+JSON.stringify(pxy));
 const ctx2={window:{}}; vm.runInNewContext(fs.readFileSync(root+'data/passes.js','utf8'),ctx2);
 const sxy={}; for(const q of ctx2.window.PASSES){ sxy[q.id]=q.pt.map(a=>{const [x,y]=proj([a[5],a[4]]); return [r1(x),r1(y)];}); }
 fs.writeFileSync(root+'data/passes_xy.js','window.SXY='+JSON.stringify(sxy));
+// 車窓ガイドの地点
+const ctx3={window:{}}; vm.runInNewContext(fs.readFileSync(root+'data/guides.js','utf8'),ctx3);
+const gxy={}; for(const g of ctx3.window.GUIDES){ gxy[g.id]=g.st.map(a=>{const [x,y]=proj([a[4],a[3]]); return [r1(x),r1(y)];}); }
+fs.writeFileSync(root+'data/guides_xy.js','window.GXY='+JSON.stringify(gxy));
 fs.writeFileSync(root+'data/map.js', 'window.MAP='+JSON.stringify({vb, land, roads, ferries}));
 fs.writeFileSync(root+'data/cities.js', 'window.CITIES='+JSON.stringify(cities));
 const cnt={}; roads.forEach(r=>cnt[r.dlc]=(cnt[r.dlc]||0)+1);
