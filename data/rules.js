@@ -5,7 +5,7 @@
 window.RULES=[
 {cc:"de",sp:80,ban:"日曜・祝日 0〜22時（7.5t超）。夏は土曜も",lt:"推奨",wt:"冬の路面では冬タイヤが義務※",side:"右",src:[1,2,4,9]},
 {cc:"at",sp:80,ban:"土曜15〜24時と日曜・祝日0〜22時（7.5t超）。毎晩22〜5時も（7.5t超）",lt:"—",wt:"11月〜4月中旬、冬の路面では義務※",side:"右",src:[1,3,12]},
-{cc:"ch",sp:80,ban:"日曜・祝日は終日（3.5t超）。毎晩も夜間禁止※",lt:"—",wt:"—",side:"右",src:[1,4]},
+{cc:"ch",sp:80,ban:"日曜・祝日は終日（3.5t超）。毎晩22〜5時も",lt:"—",wt:"—",side:"右",src:[1,4,15]},
 {cc:"fr",sp:90,ban:"土曜22時〜日曜22時（7.5t超）",lt:"—",wt:"山地の県では冬に装備が義務※",side:"右",src:[1,4]},
 {cc:"it",sp:80,ban:"日曜 9〜22時（夏は7〜22時、7.5t超）",lt:"郊外・高速道路では常時※",wt:"—",side:"右",src:[1,4]},
 {cc:"es",sp:90,ban:"道路・日によって規制（毎年発表）",lt:"—",wt:"—",side:"右",src:[1]},
@@ -20,9 +20,9 @@ window.RULES=[
 {cc:"lt",sp:90,ban:"全国的な規制はなし",lt:"常時",wt:"—",side:"右",src:[1,6,7]},
 {cc:"lv",sp:null,ban:"全国的な規制はなし",lt:"常時",wt:"—",side:"右",src:[6,7],note:"高速道路がない（郊外の道路は70km/h）"},
 {cc:"ee",sp:null,ban:"—",lt:"常時",wt:"—",side:"右",src:[7]},
-{cc:"pl",sp:80,ban:"祝日とその前日の夜（12t超）、夏の週末※",lt:"—",wt:"—",side:"右",src:[1,4]},
+{cc:"pl",sp:80,ban:"一年中の日曜の禁止はなし。祝日と、その前日の18〜22時（12t超）。夏休みの時期は金曜夜・土曜・日曜も",lt:"—",wt:"—",side:"右",src:[1,4,17]},
 {cc:"cz",sp:80,ban:"日曜・祝日 13〜22時（7.5t超、高速道路と国道1級）。夏は金曜夜と土曜も",lt:"—",wt:"—",side:"右",src:[1,13]},
-{cc:"sk",sp:80,ban:"日曜・祝日 0〜22時（7.5t超）※",lt:"—",wt:"—",side:"右",src:[1,4]},
+{cc:"sk",sp:80,ban:"日曜・祝日 6〜22時（7.5t超。2026年9月の改正で、0時からが6時からに変わった）",lt:"—",wt:"—",side:"右",src:[1,4,16]},
 {cc:"hu",sp:80,ban:"日曜・祝日 0〜22時（7.5t超、前日22時から）",lt:"郊外では常時",wt:"—",side:"右",src:[1,6,9]},
 {cc:"si",sp:80,ban:"日曜 8〜22時（7.5t超）、夏は土曜も",lt:"—",wt:"—",side:"右",src:[1,4]},
 {cc:"hr",sp:80,ban:"夏の週末など",lt:"—",wt:"—",side:"右",src:[1,4]},
@@ -43,5 +43,8 @@ window.RULE_SRC={
 11:["Gazette「Strange European driving laws」","https://www.gazette-news.co.uk/news/23680221.strange-european-driving-laws-brits-know-risk-fines/"],
 12:["オーストリア企業サービスポータル（週末・祝日・夜間の走行禁止）","https://www.usp.gv.at/umwelt-verkehr/verkehr/lkw-fahrverbote/allgemeines-nacht-wochenend-und-feiertagsfahrverbot.html"],
 13:["nakordoni.eu「Truck Driving Bans in the Czech Republic 2026」","https://nakordoni.eu/en/for_truck_drivers/traffic_bans/czech-republic"],
+15:["nakordoni.eu「Truck Driving Bans in Switzerland」","https://nakordoni.eu/en/for_truck_drivers/traffic_bans/switzerland"],
+16:["nakordoni.eu「Truck Driving Bans in Slovakia 2026」（各言語版）","https://nakordoni.eu/en/for_truck_drivers/traffic_bans/slovakia"],
+17:["TIMOCOM「Truck driving ban Poland」","https://www.timocom.co.uk/truck-driving-bans/poland"],
 14:["イギリス運輸省 影響評価（HGVの制限速度）、GOV.UK「HGV speed limit changes」","https://movingon.blog.gov.uk/2015/03/18/reminder-hgv-speed-limit-changes-in-england-and-wales/"]
 };
