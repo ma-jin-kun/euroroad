@@ -87,7 +87,9 @@ for (const f of R.features){
   // 高速道路が少ない地域（北欧の北部、アイスランドなど）は主要な一般道も描く
   if(!major && !['nordic','iceland','baltic','black','balkans','greece','scan','ireland','east'].includes(dlc)) continue;
   const d0 = clip(g); if(!d0) continue; const d=simp(d0,0.12); if(!d) continue;
-  roads.push({d, dlc, e:p.label||'', n:p.label2||'', x:p.expressway?2:(major?1:0), cc});
+  // Natural Earth のE番号のまちがい（その国を通らないE道路の番号がついている）は外す
+  const eBad=new Set(['E63:se','E87:gr','E85:mk','E67:dk']);
+  const eLab=(p.label||''); roads.push({d, dlc, e:eBad.has(eLab+':'+cc)?'':eLab, n:p.label2||'', x:p.expressway?2:(major?1:0), cc});
 }
 // 都市
 const src = JSON.parse(fs.readFileSync(root+'data/cities_src.json','utf8')).cities;
