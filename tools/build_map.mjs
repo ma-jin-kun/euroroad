@@ -49,9 +49,21 @@ const r1 = v=>Math.round(v*10)/10;
 path.digits && path.digits(1);
 const clip = d3.geoPath(proj.clipExtent([[vb[0]-40,vb[1]-40],[vb[0]+vb[2]+40,vb[1]+vb[3]+40]]));
 clip.digits && clip.digits(1);
+// 線を間引く（ダグラス・ポイカー法）。eps は地図の単位（全体の幅が1000）
+function dp(pts,eps){if(pts.length<3)return pts;const keep=new Uint8Array(pts.length);keep[0]=keep[pts.length-1]=1;const st=[[0,pts.length-1]];
+  while(st.length){const [a,b]=st.pop();const [ax,ay]=pts[a],[bx,by]=pts[b];const dx=bx-ax,dy=by-ay,L=Math.hypot(dx,dy)||1e-9;let m=-1,mi=-1;
+    for(let i=a+1;i<b;i++){const d=Math.abs(dy*(pts[i][0]-ax)-dx*(pts[i][1]-ay))/L;if(d>m){m=d;mi=i;}}
+    if(m>eps){keep[mi]=1;st.push([a,mi],[mi,b]);}}
+  return pts.filter((_,i)=>keep[i]);}
+function simp(d,eps){let out='';for(const sub of d.split(/(?=M)/)){const closed=/Z\s*$/.test(sub);
+  let pts=sub.replace(/[MZ]/g,'').split('L').filter(Boolean).map(t=>t.split(',').map(Number));
+  pts=pts.filter((p,i)=>i===0||p[0]!==pts[i-1][0]||p[1]!==pts[i-1][1]);
+  if(closed&&pts.length>3){const last=pts.pop();pts=dp(pts,eps);pts.push(last);}else pts=dp(pts,eps);
+  if(pts.length<2)continue;out+='M'+pts.map(p=>p.join(',')).join('L')+(closed?'Z':'');}
+  return out;}
 const land = [];
 for (const f of fc.features){
-  const d = clip(f); if(!d) continue;
+  const d0 = clip(f); if(!d0) continue; const d=simp(d0,0.25);
   const c = d3.geoCentroid(f);
   land.push({c:f.cc, g:f.cc? (dlcOf(f.cc,c[0],c[1])?1:0):0, d});
 }
@@ -66,7 +78,7 @@ for (const f of R.features){
   const lines = g.type==='LineString'?[g.coordinates]:g.coordinates;
   const mid = lines[0][Math.floor(lines[0].length/2)];
   if(!inBox(mid[0],mid[1])) continue;
-  if(p.type && p.type.startsWith('Ferry')){ const d=clip(g); if(d) ferries.push(d); continue; }
+  if(p.type && p.type.startsWith('Ferry')){ const d=clip(g); if(d) ferries.push(simp(d,0.3)); continue; }
   const major = p.expressway===1 || p.type==='Major Highway';
   const second = p.type==='Secondary Highway';
   if(!major && !second) continue;
@@ -74,7 +86,7 @@ for (const f of R.features){
   const dlc = dlcOf(cc, mid[0], mid[1]); if(!dlc) continue;
   // 高速道路が少ない地域（北欧の北部、アイスランドなど）は主要な一般道も描く
   if(!major && !['nordic','iceland','baltic','black','balkans','greece','scan','ireland','east'].includes(dlc)) continue;
-  const d = clip(g); if(!d) continue;
+  const d0 = clip(g); if(!d0) continue; const d=simp(d0,0.12); if(!d) continue;
   roads.push({d, dlc, e:p.label||'', n:p.label2||'', x:p.expressway?2:(major?1:0), cc});
 }
 // 都市
