@@ -1,12 +1,12 @@
 // 交通ルールの国別比較（2026年12月調べ）。現実のヨーロッパが中心。トラック＝大型トラック（12t超など）
 // sp: 高速道路のトラックの制限速度km/h（null=表にしない）、ban: 日曜・祝日などの走行禁止、lt: 昼間のライト、wt: 冬の装備、side: 通行
-// 値の末尾の ※ は、出典の表で直接確かめられなかったもの（一般に知られた規則。公式資料での再確認が必要）
+// 値の末尾に ※ をつけると「出典で直接確かめられなかった値」の印（2026年12月10日の時点で ※ はなし）
 // 出典は src の番号（下の RULE_SRC）
 window.RULES=[
-{cc:"de",sp:80,ban:"日曜・祝日 0〜22時（7.5t超）。夏は土曜も",lt:"推奨",wt:"冬の路面では冬タイヤが義務※",side:"右",src:[1,2,4,9]},
-{cc:"at",sp:80,ban:"土曜15〜24時と日曜・祝日0〜22時（7.5t超）。毎晩22〜5時も（7.5t超）",lt:"—",wt:"11月〜4月中旬、冬の路面では義務※",side:"右",src:[1,3,12]},
-{cc:"ch",sp:80,ban:"日曜・祝日は終日（3.5t超）。毎晩22〜5時も",lt:"—",wt:"—",side:"右",src:[1,4,15]},
-{cc:"fr",sp:90,ban:"土曜22時〜日曜22時（7.5t超）",lt:"—",wt:"山地の県では冬に装備が義務※",side:"右",src:[1,4]},
+{cc:"de",sp:80,ban:"日曜・祝日 0〜22時（7.5t超）。夏は土曜も",lt:"推奨",wt:"雪や氷などの冬の路面では冬タイヤが義務（期間の決まりはない。2024年10月からアルプスマーク付きのタイヤのみ）",side:"右",src:[1,2,4,9,21]},
+{cc:"at",sp:80,ban:"土曜15〜24時と日曜・祝日0〜22時（7.5t超）。毎晩22〜5時も（7.5t超）",lt:"—",wt:"3.5t超は11月1日〜4月15日、路面にかかわらず駆動軸に冬タイヤが義務。チェーンも積んでおく",side:"右",src:[1,3,12,22]},
+{cc:"ch",sp:80,ban:"日曜・祝日は終日（3.5t超）。毎晩22〜5時も",lt:"常時（2014年から）",wt:"—",side:"右",src:[1,4,15,25]},
+{cc:"fr",sp:90,ban:"土曜22時〜日曜22時（7.5t超）",lt:"—",wt:"11月1日〜3月31日、山地の34県の指定区域では冬タイヤかチェーンが義務（山岳法）",side:"右",src:[1,4,23]},
 {cc:"it",sp:80,ban:"日曜 9〜22時（夏は7〜22時、7.5t超）",lt:"市街地の外（高速道路を含む）では昼も常時",wt:"—",side:"右",src:[1,4,19]},
 {cc:"es",sp:90,ban:"道路・日によって規制（毎年発表）",lt:"—",wt:"—",side:"右",src:[1]},
 {cc:"nl",sp:80,ban:"全国的な規制はなし",lt:"—",wt:"—",side:"右",src:[1,5]},
@@ -16,17 +16,17 @@ window.RULES=[
 {cc:"dk",sp:80,ban:"全国的な規制はなし",lt:"常時",wt:"—",side:"右",src:[1,6,7]},
 {cc:"se",sp:80,ban:"全国的な規制はなし",lt:"常時",wt:"3.5t超は11月10日〜4月10日、路面にかかわらず冬タイヤが義務（2025年11月から）",side:"右",src:[1,5,7,18]},
 {cc:"no",sp:80,ban:"—",lt:"常時",wt:"—",side:"右",src:[1,7]},
-{cc:"fi",sp:80,ban:"全国的な規制はなし",lt:"常時",wt:"11〜3月、天候や路面に応じて冬タイヤが義務（3.5t超には別の細かい決まり）※",side:"右",src:[1,6,7,20]},
+{cc:"fi",sp:80,ban:"全国的な規制はなし",lt:"常時",wt:"11〜3月、天候や路面に応じて冬タイヤが義務（3.5t超は駆動軸に）",side:"右",src:[1,6,7,20,24]},
 {cc:"lt",sp:90,ban:"全国的な規制はなし",lt:"常時",wt:"—",side:"右",src:[1,6,7]},
 {cc:"lv",sp:null,ban:"全国的な規制はなし",lt:"常時",wt:"—",side:"右",src:[6,7],note:"高速道路がない（郊外の道路は70km/h）"},
 {cc:"ee",sp:null,ban:"—",lt:"常時",wt:"—",side:"右",src:[7]},
-{cc:"pl",sp:80,ban:"一年中の日曜の禁止はなし。祝日と、その前日の18〜22時（12t超）。夏休みの時期は金曜夜・土曜・日曜も",lt:"—",wt:"—",side:"右",src:[1,4,17]},
-{cc:"cz",sp:80,ban:"日曜・祝日 13〜22時（7.5t超、高速道路と国道1級）。夏は金曜夜と土曜も",lt:"—",wt:"—",side:"右",src:[1,13]},
-{cc:"sk",sp:80,ban:"日曜・祝日 6〜22時（7.5t超。2026年9月の改正で、0時からが6時からに変わった）",lt:"—",wt:"—",side:"右",src:[1,4,16]},
+{cc:"pl",sp:80,ban:"一年中の日曜の禁止はなし。祝日と、その前日の18〜22時（12t超）。夏休みの時期は金曜夜・土曜・日曜も",lt:"常時",wt:"—",side:"右",src:[1,4,17,26]},
+{cc:"cz",sp:80,ban:"日曜・祝日 13〜22時（7.5t超、高速道路と国道1級）。夏は金曜夜と土曜も",lt:"常時",wt:"—",side:"右",src:[1,13,26]},
+{cc:"sk",sp:80,ban:"日曜・祝日 6〜22時（7.5t超。2026年9月の改正で、0時からが6時からに変わった）",lt:"常時",wt:"—",side:"右",src:[1,4,16,26]},
 {cc:"hu",sp:80,ban:"日曜・祝日 0〜22時（7.5t超、前日22時から）",lt:"郊外では常時",wt:"—",side:"右",src:[1,6,9]},
-{cc:"si",sp:80,ban:"日曜 8〜22時（7.5t超）、夏は土曜も",lt:"—",wt:"—",side:"右",src:[1,4]},
-{cc:"hr",sp:80,ban:"夏の週末など",lt:"—",wt:"—",side:"右",src:[1,4]},
-{cc:"rs",sp:80,ban:"—",lt:"—",wt:"11月〜4月1日、雪や氷の路面では冬タイヤとチェーン",side:"右",src:[1,10]},
+{cc:"si",sp:80,ban:"日曜 8〜22時（7.5t超）、夏は土曜も",lt:"常時",wt:"—",side:"右",src:[1,4,26]},
+{cc:"hr",sp:80,ban:"夏の週末など",lt:"11月1日〜3月31日は常時",wt:"—",side:"右",src:[1,4,27]},
+{cc:"rs",sp:80,ban:"—",lt:"常時",wt:"11月〜4月1日、雪や氷の路面では冬タイヤとチェーン",side:"右",src:[1,10,26]},
 {cc:"is",sp:null,ban:"—",lt:"常時",wt:"11〜4月、一部の地域で冬タイヤ",side:"右",src:[1,7,11],note:"高速道路がない（郊外の道路は80km/h）"}
 ];
 window.RULE_SRC={
@@ -49,5 +49,12 @@ window.RULE_SRC={
 18:["スウェーデン運輸庁（Transportstyrelsen）「Winter tyres」","https://www.transportstyrelsen.se/en/road/vehicles/winter-tyres/"],
 19:["The AA「Driving in Italy」","https://www.theaa.com/breakdown-cover/european/driving-in-europe/country-by-country/italy"],
 20:["フィンランド運輸通信庁（Traficom）「Winter tyres」","https://www.traficom.fi/en/transport/road/winter-tyres"],
+21:["TÜV NORD「Winter tyres」（ドイツの冬タイヤの決まり）","https://www.tuev-nord.de/en/knowledge/advice-and-tips-mobility/winter-tyres/"],
+22:["オーストリア政府 oesterreich.gv.at「Lorries over 3.5 t and buses」","https://www.oesterreich.gv.at/en/themen/mobilitaet/kfz/10/2/Seite.063100.html"],
+23:["フランス政府 Service-Public.fr「Winter tires, chains」","https://www.service-public.fr/particuliers/actualites/A14389?lang=en"],
+24:["nakordoni.eu「Truck Driving Bans in Finland」","https://nakordoni.eu/en/for_truck_drivers/traffic_bans/finland"],
+25:["EU「Your Europe」Road rules and safety - Switzerland","https://europa.eu/youreurope/citizens/travel/driving-abroad/road-rules-and-safety/switzerland/index_en.htm"],
+26:["fuel-prices.eu「Headlight & DRL Laws by Country 2026」","https://www.fuel-prices.eu/drl-laws/"],
+27:["Croatia Week「New rule for drivers in Croatia comes into force on 1 April」","https://www.croatiaweek.com/daytime-car-lights-croatia-april-october-rules/"],
 14:["イギリス運輸省 影響評価（HGVの制限速度）、GOV.UK「HGV speed limit changes」","https://movingon.blog.gov.uk/2015/03/18/reminder-hgv-speed-limit-changes-in-england-and-wales/"]
 };
