@@ -42,3 +42,41 @@ window.WORDS=[
 ["ferry","place","フェリー","Ferry","Fähre","Ferry / Bac","Traghetto","Ferry","Ferry","Veerboot","Prom","Trajekt","Färja","Komp","Feribot","Πλοίο (Ploío)","Feribot","Trajekt","フェーレ|フェリー|トラゲット|フェリー",""],
 ["hospital","place","病院","Hospital","Krankenhaus","Hôpital","Ospedale","Hospital","Hospital","Ziekenhuis","Szpital","Nemocnice","Sjukhus","Kórház","Spital","Νοσοκομείο (Nosokomío)","Hastane","Bolnica","クランケンハウス|オピタル|オスペダーレ|オスピタル","ドイツ語は「病人の家」、オランダ語の ziekenhuis も同じ意味の作りです。"]
 ];
+
+// 英語（イギリス・アイルランドの標識で使われる言い方）。id → [単語, 読み方（カタカナ）, メモ]
+// アメリカ英語との違いもメモに書く。"—" はその制度がないもの
+window.WORD_EN={
+exit:["Exit / Junction","エグジット／ジャンクション","イギリスの高速道路では、出口を Junction（ジャンクション）と呼び、J5 のように番号で案内します。日本語の「ジャンクション（高速道路どうしの分かれ道）」とは意味が違うので注意。"],
+motorway:["Motorway","モーターウェイ","アメリカ英語では freeway や highway。イギリスの高速道路は青地の標識で、番号は M1、M6 のように M がつきます。"],
+toll:["Toll","トール","イギリスの高速道路はほとんど無料ですが、M6 Toll などの有料区間や、有料の橋・トンネルがあります。"],
+vignette:["—","","イギリスとアイルランドには、乗用車のビニエットの制度はありません。イギリスでは、大型トラック（12t以上）だけが HGV Levy（大型貨物車の道路利用税）を払います。"],
+detour:["Diversion","ダイヴァージョン","アメリカ英語では detour（ディートゥア）。迂回路は黄色の地に黒の記号の標識で案内されます。"],
+oneway:["One way","ワン・ウェイ",""],
+closed:["Road closed","ロード・クローズド",""],
+rest:["Services / Lay-by","サーヴィスィズ／レイバイ","Services は食堂やガソリンスタンドのある休憩所、Lay-by は道路わきの小さな駐車スペースです。アメリカ英語では rest area や rest stop。"],
+parking:["Car park / Parking","カー・パーク／パーキング","アメリカ英語では parking lot。"],
+fuel:["Petrol station / Filling station","ペトロル・ステーション／フィリング・ステーション","ガソリンは、イギリスでは petrol、アメリカでは gas（gasoline）。「ガソリンスタンド」は日本でできた言い方で、英語ではふつう使いません。"],
+diesel:["Diesel","ディーゼル","イギリスのガソリンスタンドでは、軽油のノズルは黒、ガソリンのノズルは緑のことが多いです。"],
+toilet:["Toilets","トイレッツ","アメリカ英語では restroom。"],
+hotel:["Hotel","ホテル","英語では「テ」を強く読みます（ho-TEL）。"],
+open:["Open / Closed","オープン／クローズド",""],
+truck:["Lorry / HGV","ローリー／エイチ・ジー・ヴィー","イギリス英語では lorry、アメリカ英語では truck。標識や法律では HGV（heavy goods vehicle＝大型貨物車）とよく書かれます。"],
+works:["Roadworks","ロードワークス","アメリカ英語では road work や construction。"],
+jam:["Queue / Congestion","キュー／コンジェスチョン","高速道路の電光掲示板には Queue ahead（この先渋滞）と出ます。話し言葉では traffic jam も使います。"],
+accident:["Accident","アクシデント","電光掲示板では Incident（事故などのできごと）と出ることも多いです。"],
+danger:["Danger","デインジャー",""],
+slow:["Slow","スロウ","路面に大きく SLOW と書かれていることがあります。"],
+ice:["Ice / Risk of ice","アイス／リスク・オヴ・アイス","警告標識の下の補助板に Risk of ice（凍結のおそれ）と書かれます。"],
+police:["Police","ポリース",""],
+border:["Border","ボーダー","北アイルランド（イギリス）とアイルランドの国境には検問所がありません。速度の標識の単位がマイルからkmに変わることで、国境を越えたとわかります。"],
+customs:["Customs","カスタムズ","ブレグジットのあと、イギリスとEUの間を行き来するトラックは、税関の手続きが必要になりました。"],
+cash:["Cash / Card","キャッシュ／カード",""],
+left:["Left / Right","レフト／ライト","イギリスとアイルランドは左側通行です。"],
+north:["North / South","ノース／サウス","イギリスの案内標識では、M25 (N) のように、方角の頭文字をかっこに入れて書くことがあります。"],
+centre:["City centre / Town centre","シティ・センター／タウン・センター","アメリカ英語では downtown。つづりも、イギリスは centre、アメリカは center です。"],
+airport:["Airport","エアポート",""],
+port:["Port / Docks","ポート／ドックス",""],
+ferry:["Ferry","フェリー",""],
+hospital:["Hospital","ホスピタル","病院の案内標識には、青い地に白い H の記号が使われます。"]
+};
+window.WORD_LANGS.unshift(["en","英語（イギリス）","English (UK)",["gb","ie"]]);

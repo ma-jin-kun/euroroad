@@ -184,5 +184,20 @@ window.EN_RULE_SRC={
 20:"Finnish Transport and Communications Agency (Traficom) \"Winter tyres\"",
 21:"TÜV NORD \"Winter tyres\" (German winter tyre rules)",
 22:"Austrian Government, oesterreich.gv.at \"Lorries over 3.5 t and buses\"",
-23:"French Government, Service-Public.fr \"Winter tires, chains\""
+23:"French Government, Service-Public.fr \"Winter tires, chains\"",
+1:"DHL Freight \"Truck Speed Limits in Europe\"",
+6:"DHL Freight \"Truck Driving Bans in Europe\"",
+7:"Travel Information Europe \"European driving rules summary\"",
+8:"EU, Your Europe \"Road rules and safety\"",
+9:"autotraveler.ru \"Requirements for using dipped headlights\"",
+10:"Halfords \"Driving abroad: unusual rules\"",
+11:"Gazette \"Strange European driving laws\"",
+13:"nakordoni.eu \"Truck Driving Bans in the Czech Republic 2026\"",
+15:"nakordoni.eu \"Truck Driving Bans in Switzerland\"",
+17:"TIMOCOM \"Truck driving ban Poland\"",
+19:"The AA \"Driving in Italy\"",
+24:"nakordoni.eu \"Truck Driving Bans in Finland\"",
+25:"EU, Your Europe \"Road rules and safety – Switzerland\"",
+26:"fuel-prices.eu \"Headlight & DRL Laws by Country 2026\"",
+27:"Croatia Week \"New rule for drivers in Croatia comes into force on 1 April\""
 };
